@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>売却査定レポート｜08 Equitas</title>
+<style>
+:root{
+  --navy:#1e3a5f; --navy2:#16304f; --navy3:#0f2540;
+  --gold:#b08d57; --gold2:#c9a96a;
+  --ink:#22303f; --sub:#5a6b7b; --line:#e3e8ee;
+  --bg:#f4f6f9; --card:#ffffff; --soft:#eef2f7;
+  --good:#1f7a55; --warn:#9c6b1e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+.hero{background:linear-gradient(135deg,var(--navy3),var(--navy) 55%,var(--navy2));color:#fff;
+  padding:54px 0 46px;border-bottom:4px solid var(--gold)}
+.hero .inner{max-width:1080px;margin:0 auto;padding:0 28px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  font-size:12.5px;letter-spacing:.14em;color:#c7d4e3;text-transform:uppercase;margin-bottom:26px}
+.brandrow b{color:#fff;font-weight:600}
+.brandrow .backlink{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:5px 14px;
+  text-decoration:none;font-size:11.5px;letter-spacing:.08em;transition:.15s}
+.brandrow .backlink:hover{background:rgba(255,255,255,.12)}
+.kicker{font-size:12.5px;letter-spacing:.32em;color:var(--gold2);text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.4}
+.hero h1 small{display:block;font-size:16px;font-weight:400;color:#c7d4e3;margin-top:10px;letter-spacing:.02em}
+.metarow{display:flex;gap:38px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.metarow div span{display:block;font-size:11.5px;letter-spacing:.18em;color:#9fb2c8;text-transform:uppercase}
+.metarow div b{font-size:16px;color:#fff;font-weight:600}
+section{margin-top:54px}
+.seclabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.seclabel .no{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.seclabel .en{font-size:11.5px;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
+.seclabel .ln{flex:1;height:1px;background:var(--line)}
+h2{font-size:23px;font-weight:700;color:var(--navy);margin-bottom:14px;letter-spacing:.01em}
+.lead{color:var(--ink);font-size:15px;margin-bottom:22px}
+.lead b{color:var(--navy);font-weight:700}
+.note{background:var(--soft);border-left:4px solid var(--navy);border-radius:0 10px 10px 0;
+  padding:16px 20px;font-size:14px;color:#3c4b5a;margin:8px 0 4px}
+.note b{color:var(--navy)}
+.note.gold{border-left-color:var(--gold)}
+.note.good{border-left-color:var(--good)}.note.good b{color:var(--good)}
+.note.red{border-left-color:#c0392b}.note.red b{color:#c0392b}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;position:relative;
+  box-shadow:0 2px 10px rgba(20,48,79,.05)}
+.pcard.rec{border:2px solid var(--gold);box-shadow:0 8px 26px rgba(176,141,87,.18)}
+.tag{position:absolute;top:-11px;left:20px;font-size:10.5px;letter-spacing:.16em;font-weight:700;
+  padding:4px 12px;border-radius:20px;text-transform:uppercase}
+.tag.g{background:var(--gold);color:#fff}.tag.n{background:var(--navy);color:#fff}.tag.o{background:#3c4b5a;color:#fff}
+.pcard h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px;letter-spacing:.01em}
+.price{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:.01em;line-height:1.2}
+.unit{font-size:13px;color:var(--gold);font-weight:700;margin:6px 0 12px}
+.pcard p{font-size:12.8px;color:#52616f;line-height:1.7}
+.strip{margin-top:20px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;
+  border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:1.85}
+.strip b{color:var(--gold2);font-weight:700}
+.strip .big{color:#fff;font-weight:800}
+.cta{margin-top:16px;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:16px 20px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#3c4b5a}
+.cta b{color:var(--navy)}
+.cta a{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:13px;
+  border-radius:8px;padding:10px 20px;white-space:nowrap;transition:.15s}
+.cta a:hover{background:var(--navy2)}
+.subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.subgrid .it{background:#fff;padding:15px 18px}
+.subgrid .it span{display:block;font-size:11.5px;color:var(--sub);letter-spacing:.06em;margin-bottom:3px}
+.subgrid .it b{font-size:14.5px;color:var(--ink);font-weight:600}
+.subgrid .it b em{font-style:normal;color:var(--navy);font-weight:800}
+.kpts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.kpt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13.5px;color:#41505f}
+.kpt b{color:var(--navy)}
+.kpt .h{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);margin-bottom:6px;font-size:13.5px}
+.kpt .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.anchor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;margin-top:16px;
+  box-shadow:0 2px 10px rgba(20,48,79,.05)}
+.anchor .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;
+  padding:18px 22px;background:linear-gradient(135deg,#f7f9fc,#eef2f7);border-bottom:1px solid var(--line)}
+.anchor .badge{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#fff;background:var(--navy);
+  padding:4px 11px;border-radius:5px;text-transform:uppercase;display:inline-block;margin-bottom:8px}
+.anchor .badge.gold{background:var(--gold)}
+.anchor .ttl{font-size:16px;font-weight:700;color:var(--navy)}
+.anchor .date{font-size:12px;color:var(--sub);margin-top:4px}
+.anchor .pr{text-align:right;min-width:160px}
+.anchor .pr .p{font-size:26px;font-weight:800;color:var(--navy);line-height:1.15}
+.anchor .pr .u{font-size:12.5px;color:var(--gold);font-weight:700}
+.anchor .body{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.anchor .body .c{background:#fff;padding:13px 18px}
+.anchor .body .c span{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
+.anchor .body .c b{font-size:13.5px;color:var(--ink);font-weight:600}
+.anchor .cm{padding:15px 22px;font-size:13.3px;color:#41505f;background:#fcfdfe}
+.anchor .cm b{color:var(--navy)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.4px;margin-top:8px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl thead th{background:var(--navy);color:#fff;font-weight:600;padding:11px 9px;text-align:left;
+  font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+.tbl td{padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl tbody tr:nth-child(even){background:#fafbfd}
+.tbl tr.subj{background:#fff7ec!important;font-weight:700}
+.tbl tr.subj td{color:var(--navy)}
+.tbl tr.anc td{background:#eef3f9!important}
+.tbl .rt{text-align:right}
+.tbl .red{color:#c0392b;font-weight:800}
+.tbl .pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;color:#fff;display:inline-block}
+.pill.p{background:var(--navy)}.pill.t2{background:var(--gold)}.pill.t3{background:#8a98a6}
+.pill.s{background:#3c4b5a}.pill.star{background:#c0392b}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.8px;color:var(--sub);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tblwrap{overflow-x:auto}
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin:2px 0 18px}
+.tabs button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:700;color:var(--sub);
+  padding:8px 20px;border-radius:7px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+.tabs button.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(20,48,79,.18)}
+.tabpanel{display:none}.tabpanel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.chartbox{background:#faf8f3;border:1px solid var(--line);border-radius:14px;padding:18px 16px 10px;box-shadow:0 2px 10px rgba(20,48,79,.05)}
+.chartcanvas{position:relative;height:480px;width:100%}
+.clegend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:14px 4px 6px;font-size:12px;color:#41505f}
+.clegend span{display:inline-flex;align-items:center;gap:7px}
+.clegend i{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid transparent}
+.shapelegend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:4px 4px 8px;font-size:11.5px;color:var(--sub)}
+.adj{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.adj th{background:var(--navy);color:#fff;padding:12px 14px;text-align:left;font-size:12px;font-weight:600}
+.adj td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.adj tbody tr:nth-child(even){background:#fafbfd}
+.adj .ax{font-weight:700;color:var(--navy);white-space:nowrap}
+.adj .co{text-align:center;font-weight:800;white-space:nowrap}
+.adj .co.up{color:var(--good)}.adj .co.dn{color:#c0392b}.adj .co.z{color:var(--sub)}
+.adj small{color:var(--sub)}
+.logic{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,48,79,.05)}
+.lcard h4{font-size:14.5px;color:var(--navy);font-weight:700;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--soft);
+  display:flex;align-items:center;gap:10px}
+.lcard h4 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.lcard p{font-size:13px;color:#41505f;margin-bottom:12px}
+.calc{background:var(--soft);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--navy);line-height:1.85;font-weight:600}
+.calc .res{color:var(--gold);font-weight:800}
+.lcard .ft{font-size:11.8px;color:var(--sub);margin-top:11px}
+.strat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;position:relative;box-shadow:0 2px 10px rgba(20,48,79,.05)}
+.scard .num{font-size:34px;font-weight:800;color:var(--soft);line-height:1;position:absolute;top:16px;right:18px}
+.scard h4{font-size:15px;color:var(--navy);font-weight:700;margin-bottom:12px;position:relative;z-index:1;max-width:78%}
+.scard p{font-size:13px;color:#41505f}
+.scard p b{color:var(--navy)}
+.foot{margin-top:60px;background:var(--navy3);color:#cdd9e6;border-radius:16px;padding:34px 36px}
+.foot .ttl{font-size:13px;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;margin-bottom:6px}
+.foot h3{color:#fff;font-size:20px;font-weight:700;margin-bottom:4px}
+.foot .sb{font-size:13px;color:#9fb2c8;margin-bottom:20px}
+.foot ul{list-style:none;font-size:12px;color:#9fb2c8;line-height:1.95}
+.foot ul li{padding-left:16px;position:relative}
+.foot ul li:before{content:"※";position:absolute;left:0;color:var(--gold)}
+@media(max-width:860px){
+  .cards3,.logic,.strat{grid-template-columns:1fr}
+  .subgrid{grid-template-columns:1fr 1fr}
+  .kpts{grid-template-columns:1fr}
+  .anchor .body{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<script>
+/* =====================================================================
+   ★ 査定レポート データブロック ★
+   エージェントは案件ごとに、この REPORT_DATA だけを書き換えてください。
+   下の描画コードを変更する必要はありません。
+   ---------------------------------------------------------------------
+   ・金額の表示は文字列（例 '1億500万円'）、連携用の prices は万円の数値
+   ・rows の pill: 'star'=★最重要 / 'p'=棟内 / 't2'=競合(金) / 't3'=競合(灰)
+   ・cls: 'subj'=対象住戸の行 / 'anc'=アンカー行 / ''=通常
+   ===================================================================== */
+const REPORT_DATA = {
+  /* --- 基本情報 --- */
+  customer: '大角様',
+  property: 'グランエスタ 18階・南向き',
+  kicker: 'グランエスタ 18階・南向き ／ 売却査定',
+  title: 'グランエスタ 18階・南向き住戸　売却査定レポート',
+  subtitle: '大角様お打ち合わせ資料　／　東京メトロ東西線「南砂町」駅 徒歩3分・3LDK 76.33㎡',
+  meta: [
+    {k:'査定日', v:'2026年6月26日'},
+    {k:'対象住戸', v:'18階・南向き・76.33㎡'},
+    {k:'精査データ', v:'棟内成約10件・棟内募集7件・周辺競合14件'},
+  ],
+  premise: '<b>本査定の前提について</b>　対象住戸は<b>2005年12月築・総戸数671戸の大規模レジデンス「グランエスタ」</b>の18階・南向き・76.33㎡（3LDK）です。本書は、同一棟内の直近成約10件・現在募集7件、および周辺競合（南砂町駅徒歩5分圏・2000年以降築・2〜3LDK）の成約9件・募集5件をもとに、現在の<b>売却想定価格レンジ</b>を整理した資料です。',
+
+  /* --- 3段階価格（ダッシュボードの手残りシミュレーションへ自動連携・万円） --- */
+  prices: { satei: 9900, suisho: 10500, tsuyoki: 11000 },
+
+  /* --- 01 価格カード --- */
+  summaryLead: '棟内同タイプ（3LDK・高層・南向き帯）の直近成約・現募集水準を軸に、対象住戸（18階・南向き・76.33㎡）の売却想定価格を3パターンで提示します。<b>同一棟・同一階の現募集（18階・南西・75.25㎡）が1億1,480万円（152.6万円／㎡）</b>で出ており、対象の南向き・高層という条件は十分にプレミアムが見込める結果となりました。',
+  priceCards: [
+    {tag:'査定', cls:'o', rec:false, h:'早期成約（3〜6ヶ月）を狙う査定ライン', price:'9,900', unit:'㎡単価 約 130.0万円／㎡（坪 約429万円）',
+     p:'棟内3LDK高層の直近成約（80.56㎡・13階・南：127.7万円／㎡）に市況上昇分を反映し、<b>約700万円のリフォーム（浴室・トイレ・給湯器交換）による室内優位</b>も加味した水準。早期成約を狙える設計です。'},
+    {tag:'推奨', cls:'g', rec:true, h:'バランス重視の推奨価格', price:'1億500', unit:'㎡単価 約 137.6万円／㎡（坪 約455万円）',
+     p:'棟内成約からの個別補正（市況+5%・階数+3%・面積+1%＝計+9%）と整合。棟内12階募集（146.6万円／㎡）の下の現実的レンジで、<b>価格と期間のバランスが最も取れた水準</b>です。'},
+    {tag:'強気', cls:'n', rec:false, h:'最大化を狙う強気価格（長期前提）', price:'1億1,000', unit:'㎡単価 約 144.1万円／㎡（坪 約476万円）',
+     p:'同一階の現募集（18階・南西・152.6万円／㎡）からネゴ余地を見込んだ直下水準。高層・南向きの希少性を最大限織り込んだ価格です。'},
+  ],
+  summaryStrip: '<b>査定の総括</b>　棟内3LDK高層の直近成約（127.7万円／㎡）に市況上昇分・リフォーム優位を反映した <span class="big">9,900万円（約130万円／㎡）</span> を<b>査定</b>（早期成約）ライン、個別補正と整合する <span class="big">1億500万円</span> を<b>推奨</b>水準、同一階18階の現募集（152.6万円／㎡）直下の <span class="big">1億1,000万円</span> を<b>強気</b>とします。<br>棟内成約相場・同一階の現募集水準のいずれから見ても、<b>南向き・高層という対象住戸の希少性は価格に明確なプレミアムとして反映できる</b>と判断されます。',
+
+  /* --- 02 対象物件情報 --- */
+  subject: [
+    {k:'物件名', v:'グランエスタ（18階・南向き住戸）'},
+    {k:'所在地', v:'東京都江東区新砂3丁目4-43'},
+    {k:'最寄駅', v:'東京メトロ東西線「南砂町」駅 徒歩3分'},
+    {k:'専有面積', v:'<em>76.33㎡</em>（壁芯／約23.08坪）'},
+    {k:'バルコニー', v:'12.60㎡'},
+    {k:'間取り', v:'3LDK'},
+    {k:'所在階・方角', v:'<em>18階</em>／地上20階建／南向き'},
+    {k:'築年月', v:'2005年12月（築約20年）'},
+    {k:'総戸数', v:'671戸（大規模レジデンス）'},
+    {k:'構造・権利', v:'RC造20階建／所有権／準工業地域'},
+    {k:'分譲・施工', v:'東京建物 他／戸田建設'},
+    {k:'管理', v:'三菱地所コミュニティ（全部委託・日勤）'},
+    {k:'管理費／修繕積立金', v:'9,900円／6,910円（月額）'},
+    {k:'リフォーム', v:'<em>約700万円</em>（浴室・トイレ・給湯器交換）'},
+    {k:'査定㎡単価レンジ', v:'<em>130〜144万円／㎡</em>'},
+  ],
+  keypoints: [
+    {h:'18階・南向き・陽当り良好', d:'南砂町エリアのランドマーク的大規模物件の高層階。眺望・採光・通風に恵まれ、棟内でも上位の希少性を持つ住戸です。'},
+    {h:'総戸数671戸・共用施設が充実', d:'ロビーラウンジ・フィットネスアリーナ・グランビューラウンジ・ゲストハウス等。24時間有人管理・自走式駐車場・複合商業施設SUNAMO至近。'},
+    {h:'駅近×ブランドで競合に優位', d:'周辺競合（リビオシティ・ニューライズシティ＝徒歩4〜5分）に対し<b>徒歩3分</b>。築年は2005年だが立地・規模・管理水準で明確な差別化。'},
+    {h:'市況上昇局面・同一階に高値募集', d:'棟内3LDK成約相場（115〜128万円／㎡）に対し、同一階18階の現募集は<b>152.6万円／㎡</b>、12階で146.6万円／㎡。高層・南向きの希少性をプレミアムとして織り込める局面です。'},
+    {h:'約700万円のリフォーム済み', d:'取得時に<b>約700万円</b>をかけてリフォーム済み。<b>浴室・トイレ・給湯器を新品交換</b>しており、室内コンディションは同築年の競合に対し明確に優位。早期成約の確度を高める要素です。'},
+  ],
+
+  /* --- 03 最重要ベンチマーク --- */
+  benchLead: '対象住戸と<b>同一棟・同一築年</b>で、階数・方角・面積が近い棟内事例が複数存在します。とりわけ<b>①同一階（18階）の現募集</b>、<b>②高層・南向きの直近成約</b>は信頼度の高い参考情報です。',
+  anchors: [
+    {badge:'ANCHOR ① 棟内募集中', gold:true, title:'グランエスタ 75.25㎡・18階・南西向き・3LDK', date:'2026年募集中／三井のリハウス東陽町センター取扱',
+     price:'1億1,480万円', unit:'152.6万円／㎡',
+     cells:[['専有面積','75.25㎡（対象とほぼ一致）'],['所在階','18階（対象と同一階）'],['方角','南西向き（対象は南向き）'],['築年月','2005年12月（同一棟）']],
+     cm:'<b>対象と同一階・ほぼ同面積の現募集</b>。募集価格は売主希望の上限値であり成約は通常5〜10%下で着地しますが、<b>強気1億1,000万円を画定する最重要参考値</b>です。'},
+    {badge:'ANCHOR ② 棟内成約', gold:false, title:'グランエスタ 80.56㎡・13階・南向き・3LDK', date:'2025年8月1日 成約／専属専任媒介',
+     price:'1億280万円', unit:'127.7万円／㎡',
+     cells:[['専有面積','80.56㎡（対象比 +4.2㎡）'],['所在階','13階（対象は18階・▲5階上）'],['方角','南向き（対象と同一）'],['築年月','2005年12月（同一棟）']],
+     cm:'<b>方角（南）が対象と一致する高層3LDKの直近成約</b>。対象は更に5階上層で、市況上昇分を加味すれば本単価を上回る水準が妥当。<b>個別補正の基準事例</b>です。'},
+    {badge:'ANCHOR ③ 棟内成約', gold:false, title:'グランエスタ 74.64㎡・5階・南西向き・3LDK＋WIC', date:'2026年2月20日 成約／専任媒介',
+     price:'9,350万円', unit:'125.3万円／㎡',
+     cells:[['専有面積','74.64㎡（対象とほぼ同面積）'],['所在階','5階（対象は18階・大きく下層）'],['方角','南西向き'],['築年月','2005年12月（同一棟）']],
+     cm:'<b>対象とほぼ同面積（74.64㎡）の直近成約</b>。5階・南西でも125.3万円／㎡。対象は18階・南向きで階数・方角ともに優位のため、これを上回る単価が妥当です。'},
+  ],
+
+  /* --- 04 類似事例（マッピング／成約／募集） --- */
+  compLead: '棟内・周辺競合の事例を3つのビューで整理しました。下のタブで切り替えてご覧ください。',
+  mapLead: '棟内・周辺競合の成約・募集事例を、<b>横軸＝所在階／縦軸＝㎡単価／ラベル＝専有面積</b>で散布図にしました。色は物件ごと、形は成約（●）・募集（▲）を表し、<b>対象住戸（18階）の査定3水準（査定・推奨・強気）</b>を◆で重ねています。',
+  mapNote: '<b>散布図の見方</b>　色は物件ごと、形は成約（●）・募集公開中（▲）・<b style="color:#c0392b">募集申込あり（▲赤）</b>を表します。<b>対象住戸（18階）の査定3水準は◆</b>で表示し、<span style="color:#1f7a55;font-weight:700">査定9,900万（130.0）</span>・<span style="color:#b08d57;font-weight:700">推奨1億500万（137.6）</span>・<span style="color:#1e3a5f;font-weight:700">強気1億1,000万（144.1）</span>を同一階上にプロット。グランエスタの点群（橙）が競合（緑・青）より上位に分布し、同一階18階の棟内募集（▲152.6）が強気の上限を、高層成約（●127.7）が査定ラインを画定します。<br><small>※ 階数が公開されていない事例（棟内成約3件・周辺競合成約9件）は散布図から除外しています。<b style="color:#c0392b">申込あり住戸：棟内14階（132.9）・6階（128.5）</b>。</small>',
+  chartLegend: [
+    {color:'#e08a2b', label:'グランエスタ（棟内）'},
+    {color:'#2e9e5b', label:'リビオシティ南砂町（2023築）'},
+    {color:'#2e6da4', label:'ニューライズシティ（2006築）'},
+    {color:'#c0392b', label:'申込あり（赤・棟内募集）'},
+  ],
+  shapeLegend: '● 成約事例　／　▲ 募集（公開中）　／　<b style="color:#c0392b">▲赤 募集（申込あり）</b>　／　◆ 対象住戸の査定3水準（早期成約・バランス・高値）',
+
+  /* 散布図データ [階, ㎡単価, 面積, 価格表示] */
+  scatter: {
+    axis: {xmin:0, xmax:22, ymin:90, ymax:165},
+    series: [
+      {label:'グランエスタ 成約', color:'#e08a2b', shape:'circle', fill:true, align:'bottom',
+       data:[[1,104.6,81.3,'8,500万'],[5,125.3,74.64,'9,350万'],[13,127.7,80.56,'1億280万'],[3,128.2,56.02,'7,180万'],[7,126.4,55.26,'6,980万'],[1,118.0,54.94,'6,480万'],[3,98.7,60.93,'6,010万']]},
+      {label:'グランエスタ 募集（公開中）', color:'#e08a2b', shape:'triangle', fill:false, align:'top',
+       data:[[18,152.6,75.25,'1億1,480万'],[12,146.6,77.79,'1億1,400万'],[7,135.7,73.33,'9,950万'],[3,128.7,76.82,'9,880万'],[11,154.9,61.23,'9,480万']]},
+      {label:'グランエスタ 募集（申込あり）', color:'#c0392b', shape:'triangle', fill:false, align:'top', pending:true,
+       data:[[14,132.9,81.30,'1億800万'],[6,128.5,81.59,'1億480万']]},
+      {label:'リビオシティ 募集', color:'#2e9e5b', shape:'triangle', fill:false, align:'bottom',
+       data:[[5,115.7,72.45,'8,380万'],[2,112.8,67.22,'7,580万'],[7,113.7,64.91,'7,380万']]},
+      {label:'ニューライズシティ 募集', color:'#2e6da4', shape:'triangle', fill:false, align:'right',
+       data:[[9,138.7,71.25,'9,880万'],[13,132.7,71.47,'9,480万']]},
+    ],
+    /* 対象住戸の査定3水準 [階, ㎡単価, ラベル, 色] */
+    subj: [[18,130.0,'査定 9,900万','#1f7a55'],[18,137.6,'推奨 1億500万','#b08d57'],[18,144.1,'強気 1億1,000万','#1e3a5f']],
+  },
+
+  soldLead: '棟内成約10件と、周辺競合（南砂町駅徒歩5分圏・2000年以降築・2〜3LDK）の成約9件を整理しました。<b>★は対象に近い棟内高層3LDK成約</b>、<b>P＝棟内事例（グランエスタ）</b>です。',
+  soldHead: ['区分','物件名','駅徒歩','面積','階','方角／間取','築年','成約月','成約価格','㎡単価'],
+  soldRows: [
+    {cls:'subj', pill:'', c:['対象','グランエスタ（18階・南向き）','3分','76.33㎡','18F','南／3LDK','2005/12','—','（査定）','130.0']},
+    {cls:'anc', pill:'star', c:['','<b>グランエスタ</b>','4分','80.56㎡','13F','南／3LDK','2005/12','2025/8','1億280万円','127.7']},
+    {cls:'anc', pill:'star', c:['','<b>グランエスタ</b>','4分','74.64㎡','5F','南西／3LDK','2005/12','2026/2','9,350万円','125.3']},
+    {cls:'', pill:'p', c:['','グランエスタ','4分','80.33㎡','—','3LDK','2005/12','2025/10','9,280万円','115.6']},
+    {cls:'', pill:'p', c:['','グランエスタ','2分','81.30㎡','1F','南西／3LDK','2005/12','2026/5','8,500万円','104.6']},
+    {cls:'', pill:'p', c:['','グランエスタ','4分','56.02㎡','3F','2LDK','2005/12','2026/3','7,180万円','128.2']},
+    {cls:'', pill:'p', c:['','グランエスタ','4分','55.26㎡','7F','2LDK','2005/12','2026/1','6,980万円','126.4']},
+    {cls:'', pill:'p', c:['','グランエスタ','4分','55.05㎡','—','2LDK','2005/12','2026/4','7,300万円','132.7']},
+    {cls:'', pill:'p', c:['','グランエスタ','2分','55.05㎡','—','南東／2LDK','2005/12','2025/12','6,800万円','123.6']},
+    {cls:'', pill:'p', c:['','グランエスタ','4分','54.94㎡','1F','2LDK・専用庭','2005/12','2025/12','6,480万円','118.0']},
+    {cls:'', pill:'p', c:['','グランエスタ ※OC・賃貸中','2分','60.93㎡','3F','南／2LDK','2005/12','2025/9','6,010万円','98.7']},
+    {cls:'', pill:'t3', c:['','ニューライズシティ東京ベイハイライズ','4分','71.47㎡','—','3LDK','2006/2','2025/11','8,790万円','123.0']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','4分','72.45㎡','—','3LDK','2023/1','2026/5','8,480万円','117.1']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','72.13㎡','—','3LDK','2023/1','2026/5','7,980万円','110.7']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','72.45㎡','—','3LDK','2023/1','2026/2','7,780万円','107.4']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','72.45㎡','—','3LDK','2023/1','2026/2','7,700万円','106.3']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','72.78㎡','—','3LDK','2023/1','2026/1','7,650万円','105.2']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','66.96㎡','—','3LDK','2023/1','2025/12','7,480万円','111.8']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','5分','65.79㎡','—','2LDK','2023/1','2026/3','6,880万円','104.6']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト ※成約イレギュラー','5分','72.45㎡','—','3LDK','2023/1','2026/3','6,400万円','88.4']},
+  ],
+  soldLegend: [
+    {pill:'star', label:'最重要ベンチマーク（棟内・高層3LDK）'},
+    {pill:'p', label:'棟内事例（グランエスタ）'},
+    {pill:'t2', label:'競合：リビオシティ（2023築）'},
+    {pill:'t3', label:'競合：ニューライズシティ（2006築）'},
+  ],
+  soldNote: '<b>成約事例のサマリー</b>　棟内3LDKの成約は<b>104.6〜127.7万円／㎡</b>で、高層・南向きほど上位（13階南127.7／5階南西125.3）。周辺競合は新築に近いリビオシティ（2023築）でも<b>105〜117万円／㎡</b>、ニューライズシティ（2006築）が123.0万円／㎡。<b>駅徒歩3分・大規模・共用充実のグランエスタは競合に対し優位</b>で、対象（18階・南向き）は棟内3LDK成約の最上位帯〜それ以上が妥当です。',
+
+  activeLead: '現在販売中の棟内7件と周辺競合5件を整理しました。<b>募集価格は売主希望の上限値</b>であり、実際の成約は通常そこから5〜10%程度下回ります。<b>★は対象と同一階（18階）の棟内募集</b>。',
+  activeHead: ['区分','物件名','駅徒歩','面積','階','方角／間取','築年','取扱業者','募集価格','㎡単価'],
+  activeRows: [
+    {cls:'subj', pill:'', c:['対象','グランエスタ（18階・南向き）','3分','76.33㎡','18F','南／3LDK','2005/12','—','（査定）','130.0']},
+    {cls:'anc', pill:'star', c:['','<b>グランエスタ</b>','2分','75.25㎡','18F','南西／3LDK','2005/12','三井のリハウス','1億1,480万円','152.6']},
+    {cls:'', pill:'p', c:['','グランエスタ','2分','77.79㎡','12F','3LDK','2005/12','野村の仲介+','1億1,400万円','146.6']},
+    {cls:'', pill:'p', c:['','グランエスタ ※申込あり','2分','81.30㎡','14F','3LDK','2005/12','住友不動産ステップ','1億800万円','132.9']},
+    {cls:'', pill:'p', c:['','グランエスタ ※申込あり','2分','81.59㎡','6F','北西／3LDK','2005/12','三井のリハウス','1億480万円','128.5']},
+    {cls:'', pill:'p', c:['','グランエスタ','2分','73.33㎡','7F','3LDK','2005/12','エスジーマックス','9,950万円','135.7']},
+    {cls:'', pill:'p', c:['','グランエスタ（サウス棟323）','2分','76.82㎡','3F','3LDK','2005/12','mkホーム','9,880万円','128.7']},
+    {cls:'', pill:'p', c:['','グランエスタ','2分','61.23㎡','11F','2LDK','2005/12','三井のリハウス','9,480万円','154.9']},
+    {cls:'', pill:'t3', c:['','ニューライズシティ東京ベイハイライズ','5分','71.25㎡','9F','3LDK','2006/2','三井のリハウス','9,880万円','138.7']},
+    {cls:'', pill:'t3', c:['','ニューライズシティ東京ベイハイライズ','5分','71.47㎡','13F','2LDK','2006/2','三井のリハウス','9,480万円','132.7']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','4分','72.45㎡','5F','3LDK','2023/1','野村の仲介+','8,380万円','115.7']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','4分','67.22㎡','2F','3LDK','2023/1','野村の仲介+','7,580万円','112.8']},
+    {cls:'', pill:'t2', c:['','リビオシティ南砂町ステーションサイト','4分','64.91㎡','7F','3LDK','2023/1','野村の仲介+','7,380万円','113.7']},
+  ],
+  activeLegend: [
+    {pill:'star', label:'同一階（18階）棟内募集'},
+    {pill:'p', label:'棟内事例（グランエスタ）'},
+    {pill:'t2', label:'リビオシティ（2023築）'},
+    {pill:'t3', label:'ニューライズシティ（2006築）'},
+  ],
+  activeNote: '<b>募集価格水準のサマリー</b>　棟内3LDK募集は<b>128.5〜152.6万円／㎡</b>。同一階18階の南西（152.6）を最高に、12階146.6・7階135.7・14階132.9（申込あり）。対象（18階・南向き）が募集としてラインに乗せられる現実的レンジは、同18階を方角差で微調整した<b>144〜150万円／㎡＝1億1,000〜1億1,500万円</b>。これが強気1億1,000万円（144.1万円／㎡）の根拠です。一方、周辺競合は同面積帯で112〜139万円／㎡にとどまり、グランエスタの棟内水準が突出して強い構図です。',
+
+  /* --- 05 値下げ履歴 --- */
+  reductionLead: '棟内で<b>高値スタートした高層3LDKは、いずれも1〜2ヶ月で値下げ</b>しています。当初価格では反響が乏しく価格改定を余儀なくされた実態がうかがえ、<b>強気を超える価格設定が「反響なし→売れ残り→値下げ」につながるリスク</b>を示す重要な実例です。',
+  reductionHead: ['住戸（階・方角・面積）','当初','当初価格','当初㎡単価','改定','現行価格','現行㎡単価','値下げ額','値下げ率'],
+  reductionRows: [
+    {cls:'subj', c:['18階・南西・75.25㎡ <small>※対象と同一階</small>','2026/4','1億1,980万','159.2','2026/6','1億1,480万','152.6','▼500万','−4.2%']},
+    {cls:'', c:['12階・北西・77.79㎡','2026/4','1億1,800万','151.7','2026/5','1億1,400万','146.6','▼400万','−3.4%']},
+    {cls:'', c:['14階・南・81.30㎡','2026/4','1億1,500万','141.5','2026/5','1億800万','132.8','▼700万','−6.1%']},
+  ],
+  reductionNote: '<b style="color:#c0392b">読み取れること</b>　高層3LDKは当初 <b>141〜159万円／㎡（1億1,500〜1億1,980万円）</b>で売り出されたものの反響が得られず、<b>1〜2ヶ月で3〜6%の値下げ</b>を実施。改定後（133〜153万円／㎡）でもなお成約に至らず<b>長期化</b>しています。',
+  reductionGold: '<b>査定への示唆</b>　本査定の<b>強気1億1,000万円（144.1万円／㎡）は、これら値下げ後の水準（132.8〜152.6万円／㎡）の範囲内・下限寄り</b>に設定しており、高値チャレンジの失敗を踏まえた現実的な天井です。<b>これを超える価格設定は同じ「反響なし→値下げ」の轍を踏むリスクが高い</b>ため、早期成約を重視するなら<b>査定9,900万円（約130万円／㎡）が最も着地確度の高い水準</b>。推奨1億500万円も、値下げ実例（146.6・152.6）の下にあり合理的なチャレンジ余地です。',
+
+  /* --- 06 補正 --- */
+  adjustLead: '最重要ベンチマーク②（棟内 80.56㎡・<b>13階・南向き</b>・2025年8月成約・127.7万円／㎡）と対象住戸の差異を整理します。<b>同一棟・同一築年・同一方角（南）</b>のため、補正は「市況時点」「階数」「面積」の3点に絞られ、信頼度の高い構成です。',
+  adjustHead: ['評価軸','ベンチマーク②<br><small>80.56㎡・13階・南（2025/8成約）</small>','対象<br><small>グランエスタ 18階・南向き</small>','補正','コメント'],
+  adjustRows: [
+    {ax:'建物・規模', bench:'同一棟・671戸', subj:'同一棟・671戸', adj:'±0', cls:'z', cm:'同棟のため立地・規模・共用部・ブランド・管理水準はすべて完全一致。'},
+    {ax:'築年・管理', bench:'2005年12月（築約20年）', subj:'2005年12月（築約20年）', adj:'±0', cls:'z', cm:'同棟のため経年差は実質ゼロ。管理状況も共通。'},
+    {ax:'方角', bench:'南向き', subj:'南向き', adj:'±0', cls:'z', cm:'方角は一致。採光・陽当りの条件は同等。'},
+    {ax:'市況時点修正', bench:'2025年8月時点', subj:'2026年6月時点', adj:'+5%', cls:'up', cm:'棟内・周辺ともに上昇局面。約10ヶ月で+5%は控えめな時点修正。'},
+    {ax:'所在階', bench:'13階', subj:'18階（＋5階）', adj:'+3%', cls:'up', cm:'棟内事例では1階あたり概ね0.5〜1%の階差プレミアム。5階上層で+3%。'},
+    {ax:'専有面積', bench:'80.56㎡', subj:'76.33㎡（▲4.2㎡）', adj:'+1%', cls:'up', cm:'面積がやや小さいほど㎡単価は上昇しやすい。総額調整のため+1%。'},
+  ],
+  adjustNote: '<b>補正の集約</b>：市況+5% ＋ 階数+3% ＋ 面積+1% ＝ 合計 <b>+9%</b>。<br>ベンチマーク② 127.7万円／㎡ × 1.09 ≒ <b>139.2万円／㎡</b>。対象76.33㎡で <b>約1億630万円</b>。<br>切りよく <b>1億500万円を推奨想定価格</b>、その下のレンジ <b>9,900万円（約130万円／㎡・リフォーム優位を反映）を査定（早期成約）ライン</b>とします。',
+
+  /* --- 07 査定の考え方 --- */
+  logicLead: '本査定は、①<b>棟内同方角・高層成約からの個別補正</b>、②<b>棟内3LDK成約の水準</b>、③<b>同一階の棟内募集からの強気参照</b>、④<b>周辺競合との相対比較</b>の4要素で組み立てています。いずれも棟内データを軸とした信頼度の高い構成です。',
+  logicCards: [
+    {no:'①', title:'棟内・高層南向き成約からの補正',
+     p:'2025年8月成約（80.56㎡・13階・南・127.7万円／㎡）を軸に、市況+5%・階数+3%・面積+1%で合計+9%。',
+     calc:'127.7 × 1.09 ≒ 139.2 万円／㎡<br>× 76.33㎡ ≒ 1億630万円<br>→ 推奨水準 <span class="res">1億500万円</span>', ft:''},
+    {no:'②', title:'棟内3LDK成約の水準',
+     p:'棟内3LDK成約の㎡単価は104.6〜127.7万円／㎡。高層・南向き帯（13階南127.7／5階南西125.3）に市況上昇分と<b>約700万円のリフォーム優位</b>を織り込むと130万円／㎡前後。',
+     calc:'約130 万円／㎡<br>× 76.33㎡ ≒ 9,920万円<br>→ 査定水準 <span class="res">9,900万円</span>',
+     ft:'※ 棟内事例のため立地・ブランド・築年・管理の差異補正がほぼ不要。最も信頼度の高い水準。'},
+    {no:'③', title:'強気参照（同一階の棟内募集）',
+     p:'同一階18階・南西・75.25㎡の現募集は1億1,480万円（152.6万円／㎡）。成約はここから5〜10%下が通例で、方角差（南西→南）を調整。',
+     calc:'152.6万円 × (1 − 約5%)<br>≒ 約144.1 万円／㎡<br>× 76.33㎡ ≒ <span class="res">1億1,000万円</span>',
+     ft:'※ 強気は「売却期間6ヶ月以上を許容する場合」。3〜6ヶ月内成約を目指すなら査定〜推奨価格が実務上の適正水準。'},
+    {no:'④', title:'周辺競合との相対比較（裏付け）',
+     p:'周辺競合は同面積帯でリビオシティ（2023築）105〜117万円／㎡、ニューライズシティ（2006築）123〜139万円／㎡。グランエスタは駅近・大規模・共用充実で明確に優位。',
+     calc:'競合上位 ニューライズ約139万円／㎡<br>↑ グランエスタの立地・規模プレミアム<br>≒ 査定〜推奨レンジと整合', ft:''},
+  ],
+
+  /* --- 08 戦略ガイド --- */
+  strategyLead: '対象住戸は<b>棟内データが豊富で価格根拠が明確</b>、かつ<b>現行提示価格に上振れ余地が大きい</b>物件です。売却の優先軸（早期成約／バランス／最大化）に応じて以下のシナリオが考えられます。',
+  strategyCards: [
+    {no:'01', title:'早期成約を重視される場合',
+     p:'<b>査定価格 9,900万円（約130万円／㎡）</b>でスタート。棟内3LDK高層成約相場（125〜128万円／㎡）からの時点修正に<b>約700万円のリフォーム優位</b>を加えた水準で、<b>3〜6ヶ月以内の成約を現実的に狙える</b>設計。確実性を重視した、最も着地しやすい選択肢です。'},
+    {no:'02', title:'バランスを取りたい場合（推奨）',
+     p:'<b>推奨 1億500万円</b>からスタートし、反応を見ながら3ヶ月単位で調整。棟内成約からの個別補正（139.2万円／㎡）と整合し、棟内12階募集（146.6万円／㎡）との価格差で相対的な割安感を演出できます。<b>価格と期間のバランスが最も取れた、当社推奨の選択肢</b>です。'},
+    {no:'03', title:'最大化優先・長期前提の場合',
+     p:'<b>強気 1億1,000万円</b>でスタート。同一階18階の現募集（1億1,480万円）の直下を狙う戦略で、<b>南向き・高層の希少性を最大化</b>する価格設定。ただし棟内では<b>当初1億1,500〜1億1,980万円の高値チャレンジ住戸が軒並み値下げ</b>しており、これを超える設定は反響薄・長期化のリスク大。強気はあくまで売却期間6ヶ月以上を許容できる場合の天井とお考えください。'},
+  ],
+
+  /* --- フッター --- */
+  footSub: '不動産売買仲介・アセットマネジメント　／　査定日 2026年6月26日',
+  disclaimers: [
+    '本査定は類似事例に基づく参考価格であり、成約価格を保証するものではありません。',
+    '対象住戸の現在価値は棟内成約・棟内募集事例を中心に算定しており、室内状況・最終的な引渡条件等により差異が生じる場合があります。',
+    '市場環境・物件個別事情・売出タイミング等により、実際の成約価格は変動します。',
+    '正式な売却活動の際は、別途媒介契約の締結が必要です。',
+    '棟内・周辺競合の募集・成約状況は2026年6月時点の情報（REINS）に基づきます。周辺競合の抽出条件：南砂町駅 徒歩5分以内／2000年以降築／2〜3LDK。',
+  ],
+};
+/* ===================== データブロックここまで ===================== */
+
+/* ---- ダッシュボードの手残りシミュレーションへ3価格を連携 ---- */
+try{
+  localStorage.setItem('equitas-satei-report-prices', JSON.stringify({
+    satei: REPORT_DATA.prices.satei, suisho: REPORT_DATA.prices.suisho, tsuyoki: REPORT_DATA.prices.tsuyoki,
+    property: REPORT_DATA.property,
+  }));
+}catch(e){}
+
+/* ================= 描画（以下は編集不要） ================= */
+const D = REPORT_DATA;
+const PILL = {star:'<span class="pill star">★P</span>', p:'<span class="pill p">P</span>', t2:'<span class="pill t2">競</span>', t3:'<span class="pill t3">競</span>', '':''};
+function seclabel(no,en){ return `<div class="seclabel"><span class="no">${no}</span><span class="en">${en}</span><span class="ln"></span></div>`; }
+function tblRows(rows, rtFrom, redLast){
+  return rows.map(r=>{
+    const cells = r.c.map((v,i)=>{
+      if(i===0) return `<td>${r.cls==='subj' ? v : (PILL[r.pill]||'') || v}</td>`;
+      const rt = i >= rtFrom ? ' class="rt'+(redLast && i >= r.c.length-2 ? ' red' : '')+'"' : '';
+      return `<td${rt}>${v}</td>`;
+    }).join('');
+    return `<tr${r.cls?` class="${r.cls}"`:''}>${cells}</tr>`;
+  }).join('');
+}
+function legendHtml(items){
+  return `<div class="legend">${items.map(l=>`<span>${PILL[l.pill]||''} ${l.label}</span>`).join('')}</div>`;
+}
+
+const app = document.getElementById('app');
+app.innerHTML = `
+<header class="hero">
+  <div class="inner">
+    <div class="brandrow">
+      <span>Property Assessment Report</span>
+      <span style="display:flex;align-items:center;gap:14px;">
+        <span>査定担当　<b>株式会社 08 Equitas</b></span>
+        <a class="backlink" href="index.html">← 売却ダッシュボードへ</a>
+      </span>
+    </div>
+    <div class="kicker">${D.kicker}</div>
+    <h1>${D.title}<small>${D.subtitle}</small></h1>
+    <div class="metarow">${D.meta.map(m=>`<div><span>${m.k}</span><b>${m.v}</b></div>`).join('')}</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="note gold" style="margin-top:34px">${D.premise}</div>
+
+  <section id="s1">
+    ${seclabel('01','Assessment Summary')}
+    <h2>売却想定価格のご提示</h2>
+    <p class="lead">${D.summaryLead}</p>
+    <div class="cards3">
+      ${D.priceCards.map(c=>`
+      <div class="pcard${c.rec?' rec':''}"><span class="tag ${c.cls}">${c.tag}</span>
+        <h3>${c.h}</h3>
+        <div class="price">${c.price}<span style="font-size:18px">万円</span></div>
+        <div class="unit">${c.unit}</div>
+        <p>${c.p}</p>
+      </div>`).join('')}
+    </div>
+    <div class="strip">${D.summaryStrip}</div>
+    <div class="cta">
+      <span><b>💰 手残りシミュレーション</b>　この3つの価格で「売った後にいくら手元に残るか」は、売却ダッシュボードでご確認いただけます。本レポートを開いた時点で3価格は連携済みです（ダッシュボードの「📥 査定レポートの価格を取り込む」を押してください）。</span>
+      <a href="index.html">ダッシュボードで確認 →</a>
+    </div>
+  </section>
+
+  <section id="s2">
+    ${seclabel('02','Subject Property')}
+    <h2>対象物件情報</h2>
+    <div class="subgrid">${D.subject.map(it=>`<div class="it"><span>${it.k}</span><b>${it.v}</b></div>`).join('')}</div>
+    <div class="kpts">${D.keypoints.map(k=>`<div class="kpt"><div class="h"><span class="dot"></span>${k.h}</div>${k.d}</div>`).join('')}</div>
+  </section>
+
+  <section id="s3">
+    ${seclabel('03','Primary Benchmarks')}
+    <h2>最重要ベンチマーク</h2>
+    <p class="lead">${D.benchLead}</p>
+    ${D.anchors.map(a=>`
+    <div class="anchor">
+      <div class="top">
+        <div><span class="badge${a.gold?' gold':''}">${a.badge}</span>
+          <div class="ttl">${a.title}</div>
+          <div class="date">${a.date}</div></div>
+        <div class="pr"><div class="p">${a.price}</div><div class="u">${a.unit}</div></div>
+      </div>
+      <div class="body">${a.cells.map(c=>`<div class="c"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>
+      <div class="cm">${a.cm}</div>
+    </div>`).join('')}
+  </section>
+
+  <section id="s4">
+    ${seclabel('04','Comparables（事例：マッピング・成約・募集）')}
+    <h2>類似事例（マッピング／成約／募集）</h2>
+    <p class="lead">${D.compLead}</p>
+    <div class="tabs">
+      <button class="on" onclick="switchTab(this,'tab_map')">マッピング</button>
+      <button onclick="switchTab(this,'tab_sold')">成約事例</button>
+      <button onclick="switchTab(this,'tab_active')">募集事例</button>
+    </div>
+    <div class="tabpanel on" id="tab_map">
+      <p class="lead">${D.mapLead}</p>
+      <div class="chartbox">
+        <div class="chartcanvas"><canvas id="scatter"></canvas></div>
+        <div class="clegend">${D.chartLegend.map(l=>`<span><i style="background:${l.color}"></i>${l.label}</span>`).join('')}</div>
+        <div class="shapelegend"><span>${D.shapeLegend}</span></div>
+      </div>
+      <div class="note gold" style="margin-top:16px">${D.mapNote}</div>
+    </div>
+    <div class="tabpanel" id="tab_sold">
+      <h2 style="font-size:19px;margin-top:4px">類似物件の成約事例</h2>
+      <p class="lead">${D.soldLead}</p>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr>${D.soldHead.map((h,i)=>`<th${i>=D.soldHead.length-2?' class="rt"':''}>${h}</th>`).join('')}</tr></thead>
+        <tbody>${tblRows(D.soldRows, D.soldHead.length-2, false)}</tbody>
+      </table></div>
+      ${legendHtml(D.soldLegend)}
+      <div class="note" style="margin-top:16px">${D.soldNote}</div>
+    </div>
+    <div class="tabpanel" id="tab_active">
+      <h2 style="font-size:19px;margin-top:4px">類似物件の募集事例</h2>
+      <p class="lead">${D.activeLead}</p>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr>${D.activeHead.map((h,i)=>`<th${i>=D.activeHead.length-2?' class="rt"':''}>${h}</th>`).join('')}</tr></thead>
+        <tbody>${tblRows(D.activeRows, D.activeHead.length-2, false)}</tbody>
+      </table></div>
+      ${legendHtml(D.activeLegend)}
+      <div class="note gold" style="margin-top:16px">${D.activeNote}</div>
+    </div>
+  </section>
+
+  <section id="sprice">
+    ${seclabel('05','Price Reduction History（募集の値下げ履歴）')}
+    <h2>募集事例の値下げ履歴 — 高値チャレンジの実態</h2>
+    <p class="lead">${D.reductionLead}</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr>${D.reductionHead.map((h,i)=>`<th${i>=1?' class="rt"':''}>${h}</th>`).join('')}</tr></thead>
+      <tbody>${D.reductionRows.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${r.c.map((v,i)=>`<td${i>=1?` class="rt${i>=r.c.length-2?' red':''}"`:''}>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <div class="note red" style="margin-top:14px">${D.reductionNote}</div>
+    <div class="note gold" style="margin-top:14px">${D.reductionGold}</div>
+  </section>
+
+  <section id="s6">
+    ${seclabel('06','Benchmark Adjustments')}
+    <h2>ベンチマークからの補正</h2>
+    <p class="lead">${D.adjustLead}</p>
+    <div class="tblwrap"><table class="adj">
+      <thead><tr>${D.adjustHead.map((h,i)=>`<th${i===0?' style="width:14%"':(i<=2?' style="width:23%"':(i===3?' style="width:8%"':''))}>${h}</th>`).join('')}</tr></thead>
+      <tbody>${D.adjustRows.map(r=>`<tr><td class="ax">${r.ax}</td><td>${r.bench}</td><td>${r.subj}</td><td class="co ${r.cls}">${r.adj}</td><td>${r.cm}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="note good" style="margin-top:16px">${D.adjustNote}</div>
+  </section>
+
+  <section id="s7">
+    ${seclabel('07','Pricing Logic')}
+    <h2>査定の考え方</h2>
+    <p class="lead">${D.logicLead}</p>
+    <div class="logic">
+      ${D.logicCards.map(l=>`
+      <div class="lcard">
+        <h4><i>${l.no}</i>${l.title}</h4>
+        <p>${l.p}</p>
+        <div class="calc">${l.calc}</div>
+        ${l.ft?`<div class="ft">${l.ft}</div>`:''}
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section id="s8">
+    ${seclabel('08','Strategy Guide')}
+    <h2>ご意思決定のガイドライン</h2>
+    <p class="lead">${D.strategyLead}</p>
+    <div class="strat">
+      ${D.strategyCards.map(s=>`
+      <div class="scard"><div class="num">${s.no}</div>
+        <h4>${s.title}</h4>
+        <p>${s.p}</p>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="ttl">08 Equitas Co., Ltd.</div>
+    <h3>株式会社 08 Equitas</h3>
+    <div class="sb">${D.footSub}</div>
+    <ul>${D.disclaimers.map(d=>`<li>${d}</li>`).join('')}</ul>
+  </div>
+</div>`;
+
+/* ---- タブ切替 ---- */
+function switchTab(btn,id){
+  var tabs=btn.parentElement.querySelectorAll('button');
+  tabs.forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  var sec=btn.closest('section');
+  sec.querySelectorAll('.tabpanel').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  if(window._scatter){ setTimeout(function(){window._scatter.resize();},10); }
+}
+
+/* ---- 散布図 ---- */
+function pts(a){return a.map(function(d){return {x:d[0],y:d[1],area:d[2],price:d[3]};});}
+const subjPts = D.scatter.subj.map(function(d){return {x:d[0],y:d[1],lab:d[2],col:d[3]};});
+Chart.register(ChartDataLabels);
+const datasets = D.scatter.series.map(function(s){
+  const base = {
+    type:'scatter', label:s.label, data:pts(s.data),
+    pointStyle:s.shape, radius:s.shape==='circle'?7:8, hoverRadius:s.shape==='circle'?9:10,
+    datalabels:{align:s.align||'top'},
+  };
+  if(s.fill){ base.backgroundColor = s.color; base.borderColor = s.color; }
+  else{ base.backgroundColor = hexA(s.color, .2); base.borderColor = s.color; base.borderWidth = s.pending?3:2; }
+  if(s.pending){
+    base.radius = 9; base.hoverRadius = 11;
+    base.datalabels = {align:'top', formatter:function(v){return v.area+'㎡（申込あり）';}, color:s.color, font:{weight:'bold',size:10}};
+  }
+  return base;
+});
+function hexA(hex,a){
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return 'rgba('+r+','+g+','+b+','+a+')';
+}
+datasets.push({
+  type:'scatter', label:'対象住戸（査定3水準）', data:subjPts,
+  pointStyle:'rectRot', radius:11, hoverRadius:13, borderWidth:3,
+  backgroundColor:subjPts.map(function(p){return p.col;}), borderColor:subjPts.map(function(p){return p.col;}),
+  datalabels:{align:'right',anchor:'end',offset:8,font:{weight:'bold',size:11},
+    color:function(c){return c.dataset.data[c.dataIndex].col;},
+    formatter:function(v){return v.lab;}}
+});
+window._scatter = new Chart(document.getElementById('scatter'), {
+  data:{datasets:datasets},
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    layout:{padding:{top:18,right:30,left:6}},
+    scales:{
+      x:{type:'linear',min:D.scatter.axis.xmin,max:D.scatter.axis.xmax,title:{display:true,text:'所在階',color:'#5a6b7b',font:{size:12,weight:'bold'}},
+         ticks:{stepSize:2,color:'#5a6b7b',callback:function(v){return v+'F';}},grid:{color:'#e3e8ee'}},
+      y:{min:D.scatter.axis.ymin,max:D.scatter.axis.ymax,title:{display:true,text:'㎡単価（万円／㎡）',color:'#5a6b7b',font:{size:12,weight:'bold'}},
+         ticks:{color:'#5a6b7b',callback:function(v){return v+'万';}},grid:{color:'#e3e8ee'}}
+    },
+    plugins:{
+      legend:{display:false},
+      datalabels:{align:'top',anchor:'end',offset:3,color:'#41505f',font:{size:10},
+        formatter:function(v){return v.area+'㎡';}},
+      tooltip:{callbacks:{label:function(c){var r=c.raw;return r.lab?('対象 '+r.lab+'円（'+r.y+'万円/㎡）'):(c.dataset.label+'：'+r.price+'円 / '+r.area+'㎡ / '+r.x+'F / '+r.y+'万円/㎡');}}}
+    }
+  }
+});
+</script>
+</body>
+</html>

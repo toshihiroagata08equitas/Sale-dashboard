@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>売却ダッシュボード｜08 Equitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fdfcf9; --ink:#2b3630; --green:#3c4f41; --green-soft:#eef0e9;
+    --line:#e4e1d6; --sub:#8a877c;
+    --cand:#c98f2f; --confirm:#4d7c5f; --contract:#41586b; --deadline:#a6543f; --task:#7a6a8f; --photo:#4a7a8c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7;
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 28px 60px;}
+  /* ------- page header ------- */
+  .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:26px;}
+  .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--sub);font-weight:500;margin-bottom:10px;}
+  h1{font-family:"Shippori Mincho","Yu Mincho",serif;font-size:30px;font-weight:600;letter-spacing:.06em;margin-bottom:14px;}
+  .lede{font-size:13px;color:#5a5f56;max-width:560px;}
+  .logo{text-align:right;flex:none;}
+  .logo .mark{font-family:"Shippori Mincho",serif;font-size:22px;letter-spacing:.12em;color:var(--green);font-weight:600;}
+  .logo .tag{font-size:9px;letter-spacing:.18em;color:var(--sub);}
+  .gift{border:1px solid var(--line);background:var(--green-soft);border-radius:4px;display:flex;gap:18px;align-items:center;padding:14px 18px;margin-bottom:18px;}
+  .gift .glabel{font-size:10px;letter-spacing:.18em;color:var(--green);font-weight:700;flex:none;}
+  .gift p{font-size:12px;color:#4c554d;}
+  /* ------- 住み替えパターン ------- */
+  .pattern-box{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:16px 18px;margin-bottom:30px;}
+  .pattern-box .plabel{font-size:10px;letter-spacing:.18em;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .pattern-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+  .pattern-row .pr-label{font-size:11px;color:var(--sub);font-weight:700;width:86px;flex:none;}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 16px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink);font-weight:500;}
+  .pill:hover{border-color:var(--green);}
+  .pill.sel{background:var(--green);color:#fff;border-color:var(--green);font-weight:700;}
+  .pattern-advice{font-size:12px;color:#5a5f56;background:#faf9f4;border-left:3px solid var(--green);border-radius:0 4px 4px 0;padding:9px 13px;margin-top:6px;display:none;}
+  /* ------- view tabs (右上) ------- */
+  .view-bar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:16px;flex-wrap:wrap;}
+  .sec-eyebrow{font-size:11px;letter-spacing:.2em;color:var(--sub);margin-bottom:6px;}
+  .sec-title{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:600;letter-spacing:.05em;}
+  .view-tabs{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;}
+  .view-tabs button{border:none;background:#fff;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer;color:var(--sub);font-family:inherit;letter-spacing:.06em;}
+  .view-tabs button.active{background:var(--green);color:#fff;}
+  /* ------- phases (accordion) ------- */
+  ol.flow{list-style:none;}
+  .flow>li{position:relative;padding:0 0 8px 56px;}
+  .flow>li:not(:last-child)::before{content:'';position:absolute;left:17px;top:40px;bottom:-4px;width:1px;background:var(--line);}
+  .flow .num{position:absolute;left:0;top:4px;width:35px;height:35px;border-radius:50%;border:1px solid var(--green);
+    color:var(--green);font-family:"Shippori Mincho",serif;font-size:13px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;background:var(--card);}
+  .flow>li.passed .num{background:var(--green);color:#fff;}
+  .flow>li.passed .ph-name{opacity:.55;}
+  .ph-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px 2px 0;cursor:pointer;border-radius:4px;}
+  .ph-head:hover .ph-name{color:var(--green);}
+  .ph-name{font-family:"Shippori Mincho",serif;font-size:17px;font-weight:600;letter-spacing:.04em;}
+  .ph-line{font-size:12px;color:#5a5f56;margin:2px 0 14px;}
+  .chip{font-size:10.5px;font-weight:700;border-radius:3px;padding:2px 9px;}
+  .chip.grey{background:#efede6;color:var(--sub);}
+  .chip.orange{background:#f7ecd9;color:#9a6b1a;}
+  .chip.green{background:#e7efe7;color:#3d6b4f;}
+  .chip.blue{background:#e5ebef;color:#41586b;}
+  .done-row{margin-top:18px;display:flex;align-items:center;gap:12px;}
+  .done-btn{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:4px;padding:6px 16px;font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer;font-family:inherit;}
+  .done-btn:hover{border-color:var(--green);background:var(--green-soft);}
+  .done-hint{font-size:11px;color:var(--sub);}
+  .phase-back{margin-left:auto;border:none;background:var(--green-soft);color:var(--green);width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1;}
+  .phase-back:hover{background:var(--green);color:#fff;}
+  .now-chip{margin-left:2px;}
+  .callout{border-left:3px solid #b98a2f;background:#faf3e3;border-radius:0 4px 4px 0;padding:10px 14px;margin-top:10px;font-size:12px;color:#6b5313;max-width:520px;line-height:1.7;}
+  .callout .clabel{font-size:9.5px;letter-spacing:.15em;font-weight:700;color:#9a6b1a;display:block;margin-bottom:2px;}
+  .callout ul{margin:2px 0 0;}
+  .callout li{list-style:none;padding-left:14px;position:relative;}
+  .callout li::before{content:'・';position:absolute;left:0;}
+  .callout li + li{margin-top:6px;}
+  /* FAQ */
+  .faq{margin-top:40px;max-width:640px;}
+  .faq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+    font-family:"Shippori Mincho",serif;font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--sub);padding:4px 0;}
+  .faq>summary::-webkit-details-marker{display:none;}
+  .faq>summary:hover{color:var(--green);}
+  .faq>summary .fq-caret{font-size:10px;transition:transform .15s;}
+  .faq[open]>summary .fq-caret{transform:rotate(90deg);}
+  .faq .faq-body{margin-top:4px;}
+  .faq .faq-body details{border-bottom:1px solid var(--line);}
+  .faq .faq-body summary{cursor:pointer;font-weight:500;font-size:12px;padding:9px 4px;list-style:none;display:flex;gap:8px;align-items:baseline;color:#4c554d;}
+  .faq .faq-body summary::-webkit-details-marker{display:none;}
+  .faq .faq-body summary::before{content:'Q';font-family:"Shippori Mincho",serif;color:var(--green);font-size:12px;flex:none;}
+  .faq .faq-body summary:hover{color:var(--green);}
+  .faq .a{font-size:11.5px;color:#6a7065;padding:0 4px 12px 24px;}
+  .caret{font-size:10px;color:var(--sub);transition:transform .15s;}
+  li.open .caret{transform:rotate(90deg);}
+  .ph-body{display:none;padding:2px 0 18px;}
+  li.open .ph-body{display:block;}
+  .ph-desc{font-size:12.5px;color:#5a5f56;margin-bottom:8px;}
+  /* fields */
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;max-width:520px;}
+  @media(max-width:520px){.field-grid{grid-template-columns:1fr;}}
+  .field label{display:block;font-size:10.5px;color:var(--sub);font-weight:700;margin-bottom:4px;letter-spacing:.05em;}
+  input[type=date],input[type=time],input[type=number],input[type=text]{border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:13px;
+    background:#fff;color:var(--ink);font-family:inherit;}
+  input.auto-filled{background:#eef4ec;border-color:#a8c3ac;}
+  .field input{width:100%;}
+  .prep{border:1px solid var(--line);background:#faf9f4;border-radius:4px;padding:10px 14px;margin-top:12px;font-size:12px;max-width:520px;}
+  .prep .plabel{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;margin-bottom:4px;}
+  .prep li{list-style:none;padding-left:14px;position:relative;color:#4c554d;}
+  .prep li::before{content:'・';position:absolute;left:0;}
+  .cand-summary{margin-top:8px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;}
+  .cand-summary .rank{color:#9a6b1a;font-weight:700;margin-right:7px;font-size:11px;}
+  /* buttons */
+  .btn{border:none;border-radius:4px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.04em;text-decoration:none;display:inline-block;}
+  .btn-primary{background:var(--green);color:#fff;}
+  .btn-primary:hover{background:#2e3d33;}
+  .btn-line{background:#fff;border:1px solid var(--line);color:var(--green);}
+  .btn-line:hover{background:var(--green-soft);}
+  .btn-sm{padding:6px 12px;font-size:11.5px;}
+  .icon-btn{border:1px solid var(--line);background:#fff;border-radius:4px;width:28px;height:28px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;flex:none;}
+  .icon-btn:hover{background:var(--green-soft);border-color:var(--green);}
+  .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;}
+  /* upload */
+  .drop{border:1.5px dashed #c6c2b2;border-radius:4px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:var(--sub);cursor:pointer;transition:.15s;font-size:11.5px;margin-top:12px;max-width:520px;}
+  .drop.over{border-color:var(--green);background:var(--green-soft);}
+  .drop b{color:var(--green);font-size:12.5px;}
+  .progress{display:none;margin-top:10px;max-width:520px;}
+  .progress .bar{height:6px;background:#e9e6dc;border-radius:3px;overflow:hidden;}
+  .progress .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s;}
+  .progress .msg{font-size:11px;color:var(--sub);margin-top:4px;}
+  .extract-note{font-size:11px;border-radius:4px;padding:8px 12px;margin-top:10px;display:none;max-width:520px;}
+  .extract-note.ok{background:#e7efe7;color:#33604a;display:block;}
+  .extract-note.warn{background:#f7ecd9;color:#8a5c14;display:block;}
+  /* ------- 手残りシミュレーション ------- */
+  .sim{border:1px solid var(--line);background:#faf9f4;border-radius:4px;padding:14px 16px;margin-top:12px;max-width:520px;}
+  .sim .slabel{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .sim-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:520px){.sim-in{grid-template-columns:1fr;}}
+  .sim-row{display:flex;justify-content:space-between;font-size:12px;color:#5a5f56;padding:3px 0;border-bottom:1px dashed var(--line);}
+  .sim-row.total{border-bottom:none;border-top:1.5px solid var(--green);margin-top:4px;padding-top:8px;font-weight:700;color:var(--ink);font-size:14px;}
+  .sim-row.total .val{font-family:"Shippori Mincho",serif;font-size:19px;color:var(--green);}
+  .sim-row.total .val.minus{color:var(--deadline);}
+  .sim-note{font-size:10.5px;color:var(--sub);margin-top:8px;}
+  .sim-in3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:520px){.sim-in3{grid-template-columns:1fr;}}
+  table.simt{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px;}
+  table.simt th{font-size:10.5px;color:var(--sub);padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:700;white-space:nowrap;}
+  table.simt th:first-child,table.simt td:first-child{text-align:left;color:#5a5f56;font-weight:500;}
+  table.simt th.rec{color:#9a6b1a;}
+  table.simt td{padding:5px 6px;text-align:right;border-bottom:1px dashed var(--line);white-space:nowrap;}
+  table.simt tr.total td{border-top:1.5px solid var(--green);border-bottom:none;font-weight:700;color:var(--green);font-family:"Shippori Mincho",serif;font-size:14px;}
+  table.simt td.minus{color:var(--deadline);}
+  /* ------- 査定比較 ------- */
+  .assess-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px;max-width:640px;}
+  .assess-card{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;position:relative;}
+  .assess-card.top{border-color:#c98f2f;box-shadow:0 0 0 1px #c98f2f inset;}
+  .assess-card .alabel{font-family:"Shippori Mincho",serif;font-size:15px;font-weight:600;color:var(--green);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+  .assess-card .top-badge{font-size:9px;background:#c98f2f;color:#fff;border-radius:3px;padding:1px 6px;font-weight:700;letter-spacing:.08em;font-family:"Zen Kaku Gothic New",sans-serif;}
+  .assess-card input{width:100%;margin-bottom:6px;font-size:12px;padding:5px 7px;}
+  .assess-card .amt-row{display:flex;align-items:center;gap:4px;margin-bottom:6px;}
+  .assess-card .amt-row input{margin-bottom:0;text-align:right;}
+  .assess-card .amt-row .unit{font-size:11px;color:var(--sub);flex:none;}
+  .assess-card .del-assess{position:absolute;top:8px;right:8px;border:none;background:transparent;color:var(--sub);cursor:pointer;font-size:12px;font-family:inherit;}
+  .assess-card .del-assess:hover{color:var(--deadline);}
+  /* ------- 反響の記録 ------- */
+  .hankyo-box{border:1px solid var(--line);background:#faf9f4;border-radius:4px;padding:12px 14px;margin-top:12px;max-width:560px;}
+  .hankyo-box .hlabel{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .hankyo-box .hlabel .badge{font-size:9px;background:var(--green);color:#fff;border-radius:3px;padding:1px 7px;font-weight:700;letter-spacing:.1em;}
+  .hankyo-in{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;}
+  .hankyo-in .hf label{display:block;font-size:9.5px;color:var(--sub);font-weight:700;margin-bottom:2px;}
+  .hankyo-in .hf input{width:96px;font-size:12px;padding:5px 7px;}
+  .hankyo-in .hf input[type=number]{width:72px;}
+  table.hankyo{width:100%;border-collapse:collapse;font-size:11.5px;}
+  table.hankyo th{font-size:10px;color:var(--sub);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line);font-weight:700;}
+  table.hankyo td{padding:4px 6px;border-bottom:1px dashed var(--line);vertical-align:middle;}
+  table.hankyo .bar-bg{background:#eee9db;border-radius:2px;height:8px;min-width:60px;position:relative;overflow:hidden;}
+  table.hankyo .bar-bg i{position:absolute;left:0;top:0;bottom:0;background:var(--cand);border-radius:2px;}
+  table.hankyo .hdel{border:none;background:transparent;color:var(--sub);cursor:pointer;font-size:11px;font-family:inherit;}
+  table.hankyo .hdel:hover{color:var(--deadline);}
+  /* ------- 反響状況（フォーム連携） ------- */
+  .sheet-stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px;}
+  .sstat{background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 14px;min-width:96px;}
+  .sstat .sv{font-family:"Shippori Mincho",serif;font-size:18px;font-weight:600;color:var(--green);line-height:1.3;}
+  .sstat .sk{font-size:10px;color:var(--sub);font-weight:700;}
+  .req-item{border:1px solid var(--line);border-radius:4px;background:#fff;padding:8px 12px;margin-top:6px;font-size:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .req-item .rdate{font-weight:700;flex:none;}
+  .req-item .rmeta{color:#5a5f56;flex:1;min-width:160px;}
+  .req-item .rbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex:none;}
+  .req-item .rbtn:hover{background:var(--green-soft);border-color:var(--green);}
+  /* ------- タスク一覧 ------- */
+  .task-list{border:1px solid var(--line);background:#faf9f4;border-radius:4px;padding:12px 14px;margin-top:14px;max-width:560px;}
+  .task-list .tlabel{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .t-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px;flex-wrap:wrap;}
+  .t-row:last-child{border-bottom:none;}
+  .t-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--green);flex:none;cursor:pointer;}
+  .t-row .t-name{flex:1;min-width:150px;}
+  .t-row.done .t-name{text-decoration:line-through;color:var(--sub);}
+  .t-row .t-rule{font-size:9.5px;color:var(--sub);flex:none;}
+  .t-row input[type=date]{font-size:11.5px;padding:3px 6px;flex:none;}
+  /* ------- calendar view ------- */
+  .cal-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:24px;align-items:start;}
+  @media(max-width:860px){.cal-cols{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:18px;}
+  .card h2{font-family:"Shippori Mincho",serif;font-size:15px;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .card h2 .badge{font-size:9px;background:var(--green);color:#fff;border-radius:3px;padding:2px 7px;font-weight:700;letter-spacing:.1em;font-family:"Zen Kaku Gothic New",sans-serif;}
+  .card h2 .badge.gold{background:#b99856;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .cal-head .ym{font-family:"Shippori Mincho",serif;font-size:16px;font-weight:600;}
+  .cal-head button{border:1px solid var(--line);background:#fff;border-radius:4px;width:28px;height:28px;cursor:pointer;font-size:13px;color:var(--green);}
+  .cal-head .today-btn{width:auto;padding:0 10px;font-size:11px;font-family:inherit;}
+  table.cal{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.cal th{font-size:10px;color:var(--sub);padding:4px 0;font-weight:600;}
+  table.cal th.sun{color:#a6543f;} table.cal th.sat{color:#41586b;}
+  table.cal td{border:1px solid var(--line);vertical-align:top;height:70px;cursor:pointer;padding:2px;transition:background .1s;background:#fff;}
+  table.cal td:hover{background:var(--green-soft);}
+  table.cal td.other{background:#f7f5ef;color:#cfccc0;}
+  table.cal td.past{background:#f7f5ef;}
+  table.cal td .d{font-size:11px;font-weight:600;}
+  table.cal td.sun .d{color:#a6543f;} table.cal td.sat .d{color:#41586b;}
+  table.cal td.past .d{color:#cfccc0;}
+  table.cal td.today .d{background:var(--green);color:#fff;border-radius:50%;display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;}
+  .ev{font-size:9px;border-radius:2px;padding:0 3px;margin-top:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:1.5;}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--sub);}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;}
+  .cand-list{display:flex;flex-direction:column;gap:6px;}
+  .cand-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:#fff;}
+  .cand-item .rank{background:var(--cand);color:#fff;font-size:10px;font-weight:700;border-radius:3px;padding:2px 6px;white-space:nowrap;}
+  .cand-item .rank.view{background:var(--confirm);}
+  .cand-item .txt{flex:1;font-size:12px;}
+  .cand-item button{border:none;background:transparent;cursor:pointer;color:var(--sub);font-size:12px;padding:2px 4px;font-family:inherit;}
+  .cand-item button:hover{color:var(--deadline);}
+  .cand-item .up:hover,.cand-item .dn:hover{color:var(--green);}
+  .empty{color:var(--sub);font-size:11.5px;padding:6px 2px;}
+  .copy-preview{margin-top:10px;background:#faf9f4;border:1px dashed var(--line);border-radius:4px;padding:10px;font-size:11.5px;white-space:pre-wrap;color:#5a5f56;display:none;}
+  .small-note{font-size:11px;color:var(--sub);margin-top:6px;}
+  .sch-item{display:flex;gap:10px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:12px;}
+  .sch-item .dt{width:118px;flex:none;font-weight:700;}
+  .sch-wrap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+    font-family:"Shippori Mincho",serif;font-size:15px;font-weight:600;letter-spacing:.06em;}
+  .sch-wrap>summary::-webkit-details-marker{display:none;}
+  .sch-wrap>summary:hover{color:var(--green);}
+  .sch-wrap>summary .fq-caret{font-size:10px;transition:transform .15s;}
+  .sch-wrap[open]>summary .fq-caret{transform:rotate(90deg);}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(43,54,48,.45);display:none;align-items:center;justify-content:center;z-index:50;}
+  .overlay.show{display:flex;}
+  .modal{background:var(--card);border-radius:6px;padding:22px;width:min(440px,92vw);max-height:90vh;overflow-y:auto;}
+  .modal h3{font-family:"Shippori Mincho",serif;font-size:16px;margin-bottom:14px;}
+  .modal .sec-label{font-size:10.5px;font-weight:700;color:var(--sub);margin:4px 0 8px;display:flex;align-items:center;gap:6px;letter-spacing:.06em;}
+  .modal .sec-label .badge{font-size:9px;border-radius:3px;padding:2px 7px;font-weight:700;}
+  .modal .sec-label .badge.gold{background:#b99856;color:#fff;}
+  .modal .sec-label .badge.navy{background:var(--green);color:#fff;}
+  .modal .slot-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+  .modal .slot-btns button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:8px 4px;font-size:11.5px;cursor:pointer;font-family:inherit;}
+  .modal .slot-btns button.sel{background:var(--green);color:#fff;border-color:var(--green);}
+  .time-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;}
+  .time-row input{flex:1;}
+  .agent-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
+  .agent-row input[type=time]{flex:0 0 108px;}
+  .place-row{margin:0 0 10px;}
+  .place-row input{width:100%;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:11.5px;background:#fff;color:var(--ink);font-family:inherit;}
+  .agent-row button{flex:1;border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font-size:11.5px;cursor:pointer;font-weight:700;white-space:nowrap;font-family:inherit;color:var(--ink);}
+  .agent-row button:hover{background:var(--green-soft);}
+  .agent-row i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;}
+  /* 日付の詳細 */
+  .dinfo{background:var(--green-soft);border-radius:4px;padding:10px 14px;margin-bottom:12px;font-size:12px;}
+  .dinfo .dlabel{font-size:9.5px;letter-spacing:.15em;color:var(--green);font-weight:700;}
+  .dinfo .dmain{font-family:"Shippori Mincho",serif;font-weight:600;font-size:13.5px;margin:2px 0 6px;}
+  .dinfo ul{margin:0;}
+  .dinfo li{list-style:none;padding-left:13px;position:relative;color:#4c554d;line-height:1.7;}
+  .dinfo li::before{content:'・';position:absolute;left:0;}
+  .modal hr{border:none;border-top:1px solid var(--line);margin:14px 0;}
+  .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;}
+  .modal .past-note{font-size:11px;color:var(--deadline);margin-bottom:8px;display:none;}
+  button:disabled{opacity:.4;cursor:not-allowed;}
+  /* congrats */
+  @keyframes congratsPop{0%{transform:scale(.85);opacity:0;}60%{transform:scale(1.03);}100%{transform:scale(1);opacity:1;}}
+  .congrats{text-align:center;padding:34px 28px 28px;animation:congratsPop .4s ease;}
+  .congrats .emoji{font-size:46px;display:block;margin-bottom:10px;}
+  .congrats h3{font-family:"Shippori Mincho",serif;font-size:20px;letter-spacing:.08em;margin-bottom:10px;color:var(--green);}
+  .congrats p{font-size:13px;color:#4c554d;margin-bottom:18px;}
+  .congrats .close-link{display:block;margin-top:14px;font-size:11px;color:var(--sub);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;width:100%;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#fff;padding:10px 20px;border-radius:4px;font-size:12.5px;transition:.25s;z-index:99;opacity:0;}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer .co{font-family:"Shippori Mincho",serif;font-size:12px;letter-spacing:.1em;color:var(--sub);}
+  .danger-link{font-size:11px;color:var(--sub);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">SALE DASHBOARD</div>
+      <h1>売却ダッシュボード</h1>
+      <p class="lede">査定からお引渡しまでの流れと、お取引のお日にちをひとつにまとめました。ご入力いただいた日付はカレンダーに反映され、エージェントと共有しながら進められます。</p>
+    </div>
+    <div class="logo">
+      <div class="mark">08 EQUITAS</div>
+      <div class="tag">Realty &amp; Wealth Management</div>
+    </div>
+  </div>
+
+  <div class="gift">
+    <div class="glabel">FIRST MEETING GIFT</div>
+    <p>Equitasでは、このダッシュボードを通じてお客様のご売却体験を最大化したいと考えています。ご相談にお越しいただいた方限定でお渡ししています。</p>
+  </div>
+
+  <!-- ================= 住み替えパターン ================= -->
+  <div class="pattern-box">
+    <div class="plabel">RELOCATION PLAN｜住み替えのご予定</div>
+    <div class="pattern-row">
+      <span class="pr-label">売却のかたち</span>
+      <button class="pill" data-ptype="none">売却のみ</button>
+      <button class="pill" data-ptype="sell-first">売り先行（先に売る）</button>
+      <button class="pill" data-ptype="buy-first">買い先行（先に買う）</button>
+    </div>
+    <div class="pattern-row" id="nextRow" style="display:none;">
+      <span class="pr-label">次の住まい</span>
+      <button class="pill" data-pnext="buy">購入</button>
+      <button class="pill" data-pnext="rent">賃貸</button>
+    </div>
+    <div class="pattern-advice" id="patternAdvice"></div>
+  </div>
+
+  <div class="view-bar">
+    <div>
+      <div class="sec-eyebrow" id="secEyebrow">00 — Flow</div>
+      <div class="sec-title" id="secTitle">売却の流れ</div>
+    </div>
+    <div class="view-tabs">
+      <button id="tabFlow" class="active">Flow</button>
+      <button id="tabCal">Calendar</button>
+    </div>
+  </div>
+
+  <!-- ================= view : flow (6 phases, accordion) ================= -->
+  <div id="viewFlow">
+    <p class="small-note" style="margin:0 0 16px;">各フェーズの詳細は、フェーズ名のトグルを開くと確認できます。</p>
+    <ol class="flow" id="phaseList">
+
+      <li data-phase="satei">
+        <span class="num">00</span>
+        <div class="ph-head">
+          <span class="ph-name">査定</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="sateiChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="satei" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">成約事例に基づく査定額のご提示と、売却後の手残り額を確認します。</div>
+        <div class="ph-body">
+          <div class="ph-desc">周辺の成約事例に基づいて査定額をご提示します。「いくらで売れるか」だけでなく「売った後にいくら手元に残るか」が大切です。手残りシミュレーションで確認し、他社の査定書もアップして比較しましょう。査定にご納得いただけたら媒介契約を締結し、売出準備へ進みます。</div>
+
+          <div class="btn-row" style="margin-top:2px;margin-bottom:4px;">
+            <a class="btn btn-primary btn-sm" href="satei-report.html" target="_blank" rel="noopener">査定レポートを見る →</a>
+            <span class="small-note" style="margin:0;">3段階の査定価格（査定・推奨・強気）と根拠データをご覧いただけます</span>
+          </div>
+
+          <div class="sim">
+            <div class="slabel">手残りシミュレーション（3つの価格で比較）</div>
+            <div class="sim-in3">
+              <div class="field"><label>査定価格（早期・万円）</label><input type="number" id="simSatei" placeholder="例：9900" min="0"></div>
+              <div class="field"><label>推奨価格（万円）</label><input type="number" id="simSuisho" placeholder="例：10500" min="0"></div>
+              <div class="field"><label>強気価格（万円）</label><input type="number" id="simTsuyoki" placeholder="例：11000" min="0"></div>
+            </div>
+            <div class="sim-in">
+              <div class="field"><label>住宅ローン残債（万円）</label><input type="number" id="simLoan" placeholder="例：3200" min="0"></div>
+              <div class="field" style="display:flex;align-items:flex-end;"><button class="btn btn-line btn-sm" id="importPricesBtn" style="width:100%;">📥 査定レポートの価格を取り込む</button></div>
+            </div>
+            <div id="simResult"></div>
+            <div class="sim-note">※仲介手数料（3％＋6万円＋消費税）・印紙税・抵当権抹消等の概算を差し引いた金額です。譲渡所得税は含みません（3,000万円特別控除により非課税となるケースが多くあります。詳しくはエージェントへ）。</div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div style="font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;">査定比較｜他社査定との見比べ</div>
+            <div class="assess-grid" id="assessGrid"></div>
+            <div class="btn-row">
+              <button class="btn btn-line btn-sm" id="addAssessBtn">＋ 査定を手入力で追加</button>
+            </div>
+            <div class="drop" id="assessDrop">
+              <span style="font-size:20px;">📄</span>
+              <span><b>他社の査定書PDFをドロップ／クリックで選択</b><br>
+              査定価格を自動で読み取り、横並びで比較できます</span>
+            </div>
+            <input type="file" id="assessFile" accept="application/pdf" style="display:none;">
+            <div class="progress" id="assessProgress">
+              <div class="bar"><i id="assessBar"></i></div>
+              <div class="msg" id="assessMsg">読み取り中…</div>
+            </div>
+            <div class="extract-note" id="assessNote"></div>
+          </div>
+
+          <div class="done-row"><button class="done-btn" data-done="satei">🚪 NEXT →</button><span class="done-hint">媒介契約を締結したら次のフェーズへ</span></div>
+        </div>
+      </li>
+
+      <li data-phase="pkounyu" style="display:none;">
+        <span class="num">--</span>
+        <div class="ph-head">
+          <span class="ph-name">新居の物件検討・ご購入・お引越し</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="pkounyu" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">買い先行のため、まず新居の購入とお引越しを完了させてから売却活動に入ります。</div>
+        <div class="ph-body">
+          <div class="ph-desc">新居の物件検討からお引越しまでを、まとめてこのフェーズで進めます。物件検討〜お引渡しの詳細スケジュールは購入ダッシュボードで管理し、お引越しが完了したらこのページに戻って売出準備へ進みます。</div>
+          <div class="prep">
+            <div class="plabel">進め方（ざっくり）</div>
+            <ul>
+              <li><b>1. 物件検討・内覧</b>　エージェントの提案物件を内覧し、新居を決めます</li>
+              <li><b>2. 買付・売買契約</b>　ローン仮審査 → 買付申込 → 売買契約。ここで資金計画を確定します</li>
+              <li><b>3. 決済・お引渡し</b>　本審査・金消契約を経て、新居の鍵を受け取ります</li>
+              <li><b>4. お引越し</b>　新居へ引越し、ご自宅を空室に（転出入・郵便転送・管理組合への届出など）</li>
+            </ul>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="https://keikoizumi-bot.github.io/Purchase-dashboard/index.html" target="_blank" rel="noopener">購入ダッシュボードを開く →</a>
+            <span class="small-note" style="margin:0;">ご購入の詳細な流れ・スケジュールはこちらで管理します</span>
+          </div>
+          <div class="callout">
+            <span class="clabel">買い先行のポイント</span>
+            <ul>
+              <li>ご自宅の売却前に新居を購入するため、一時的に二重ローン（またはつなぎ資金）が生じる場合があります。資金計画はエージェントと綿密にご相談ください。</li>
+              <li>売却代金を新居の資金に充てる場合は「買い替え特約」等の選択肢もあります。</li>
+              <li>空室にしてから売り出すと、内見の日程調整が自由になり写真も撮りやすく、売却活動がスムーズです。</li>
+              <li>売却するご自宅の電気・水道は解約せず、決済まで維持するのがおすすめです（内見・決済時に使用します）。</li>
+            </ul>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="pkounyu">🚪 NEXT →</button><span class="done-hint">新居へのお引越しが完了したら売出準備へ</span></div>
+        </div>
+      </li>
+
+      <li data-phase="junbi">
+        <span class="num">01</span>
+        <div class="ph-head">
+          <span class="ph-name">売出準備</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="photoChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="junbi" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">写真撮影・図面作成・広告原稿の準備を行います。</div>
+        <div class="ph-body">
+          <div class="ph-desc">お部屋の写真撮影と図面（間取り図・マイソク）の作成を行います。写真の印象は反響数に直結するため、撮影日はカレンダーから設定し、事前のご準備をお願いします。並行して物件調査（権利関係・管理状況など）も進めます。</div>
+          <div class="prep">
+            <div class="plabel">撮影前のご準備</div>
+            <ul>
+              <li>片付け・整理整頓（特にリビング・水回り・玄関）</li>
+              <li>カーテンを開けて日中の明るい時間帯に</li>
+              <li>照明はすべて点灯します</li>
+              <li>生活感の出る小物（洗剤・タオル等）は一時的に収納へ</li>
+            </ul>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-line btn-sm" id="goCalBtn">カレンダーで撮影日を設定</button>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="junbi">🚪 NEXT →</button><span class="done-hint">完了すると次のフェーズが開きます</span></div>
+        </div>
+      </li>
+
+      <li data-phase="boshu">
+        <span class="num">02</span>
+        <div class="ph-head">
+          <span class="ph-name">募集開始</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="listChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="boshu" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">売出価格を決定し、レインズ・ポータルサイトへ掲載します。</div>
+        <div class="ph-body">
+          <div class="ph-desc">査定額と売却スケジュールを踏まえて売出価格を決定し、レインズ（不動産流通機構）や各ポータルサイト（SUUMO等）へ掲載します。掲載後の反響状況は次のフェーズでご報告します。</div>
+          <div class="field-grid">
+            <div class="field"><label>売出価格（万円）</label><input type="number" id="listingPrice" placeholder="例：5980" min="0"></div>
+            <div class="field"><label>掲載開始日</label><input type="date" id="listingDate"></div>
+          </div>
+          <div class="callout">
+            <span class="clabel">ポイント</span>
+            <ul>
+              <li>専任媒介の場合、2週間に1回以上の頻度で状況をご報告します。</li>
+              <li>反響が少ない場合は、掲載から4〜6週間を目安に写真・価格の見直しをご提案します。</li>
+            </ul>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="boshu">🚪 NEXT →</button><span class="done-hint">完了すると次のフェーズが開きます</span></div>
+        </div>
+      </li>
+
+      <li data-phase="hankyo">
+        <span class="num">03</span>
+        <div class="ph-head">
+          <span class="ph-name">反響対応・内見</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="viewChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="hankyo" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">お問い合わせ・内見に対応します。反響状況もここで確認できます。</div>
+        <div class="ph-body">
+          <div class="ph-desc">購入検討者からのお問い合わせや内見のご希望に対応します。内見を受け入れられる日（在宅可能日）をカレンダーから登録いただくと、エージェントが買主様側と日程を調整し、内見予定として確定します。反響状況（閲覧数・問い合わせ・内見申込）は下の記録で見える化されます。</div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="goCalBtn2">カレンダーで在宅可能日を追加</button>
+            <button class="icon-btn" id="copyCandBtn2" title="在宅可能日をコピー">📋</button>
+          </div>
+          <div class="cand-summary" id="candSummary"></div>
+          <div class="cand-summary" id="viewSummary"></div>
+          <div class="prep">
+            <div class="plabel">内見当日のご準備</div>
+            <ul>
+              <li>換気をして照明をすべて点灯（第一印象が大切です）</li>
+              <li>水回り・玄関を中心に簡単なお掃除を</li>
+              <li>貴重品は必ず保管してください</li>
+              <li>ご質問にはエージェントが対応しますので、ご在宅の場合もお任せください</li>
+            </ul>
+          </div>
+
+          <div class="hankyo-box">
+            <div class="hlabel"><span class="badge">自動連携</span>反響状況（内見依頼フォームと連携）</div>
+            <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+              <button class="btn btn-primary btn-sm" id="sheetFetchBtn">🔄 最新の反響を取得</button>
+              <span class="small-note" id="sheetFetchedAt" style="margin:0;"></span>
+            </div>
+            <div id="sheetStats"></div>
+            <div id="sheetWeekly"></div>
+            <div id="sheetList"></div>
+            <p class="small-note" style="margin-top:8px;">マイソクの内見依頼フォームに届いた内容を表示しています（社名・連絡先などは表示しません）。自社へのお問い合わせも同じフォームで一元管理しています。</p>
+          </div>
+
+          <div class="hankyo-box">
+            <div class="hlabel"><span class="badge">エージェント</span>反響の記録（閲覧数など・手入力）</div>
+            <div class="hankyo-in">
+              <div class="hf"><label>週（日付）</label><input type="date" id="hDate"></div>
+              <div class="hf"><label>閲覧数</label><input type="number" id="hViews" min="0" placeholder="0"></div>
+              <div class="hf"><label>問合せ</label><input type="number" id="hInq" min="0" placeholder="0"></div>
+              <div class="hf"><label>内見申込</label><input type="number" id="hReq" min="0" placeholder="0"></div>
+              <button class="btn btn-primary btn-sm" id="hAdd">追加</button>
+            </div>
+            <div id="hankyoList"></div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field">
+              <label>買付（購入申込）受領日</label>
+              <input type="date" id="date_kaitsuke">
+            </div>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="hankyo">🚪 NEXT →</button><span class="done-hint">買付を受領し条件がまとまったら次のフェーズへ</span></div>
+        </div>
+      </li>
+
+      <li data-phase="keiyaku">
+        <span class="num">04</span>
+        <div class="ph-head">
+          <span class="ph-name">売買契約</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="contractChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="keiyaku" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">売主様・買主様・仲介業者の三者対面で契約を締結します（所要 約2時間）。</div>
+        <div class="ph-body">
+          <div class="ph-desc">買付の条件（価格・引渡時期など）がまとまったら、売買契約を締結します。所要時間は約2時間程度で、契約時に手付金（物件価格の5％程度）を受領します。契約が完了すると、お引渡しまでにさまざまなタスクが発生します。契約書PDFを読み込むと、契約日・各期日を自動で読み取り、タスクの目安日とカレンダーに反映されます。</div>
+          <div class="prep">
+            <div class="plabel">ご準備（持ち物）</div>
+            <ul>
+              <li>権利証（登記識別情報通知）</li>
+              <li>実印・印鑑証明書（発行から3ヶ月以内）</li>
+              <li>本人確認書類</li>
+              <li>印紙（電子契約の場合は不要）</li>
+              <li>管理規約・パンフレット等の物件資料（お手元にあれば）</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <span class="clabel">ご注意</span>
+            <ul>
+              <li>権利証（登記識別情報）を紛失している場合は事前の手続きが必要です。早めにご確認・ご相談ください。</li>
+              <li>買主様の住宅ローンが承認されない場合、融資特約により契約が白紙解除となることがあります（手付金は返還します）。</li>
+            </ul>
+          </div>
+          <div class="drop" id="dropZone">
+            <span style="font-size:20px;">📄</span>
+            <span><b>売買契約書PDFをドロップ／クリックで選択</b><br>
+            契約日・手付解除期日・融資承認取得期日・融資解除期日・引渡日を自動で読み取ります</span>
+          </div>
+          <input type="file" id="fileInput" accept="application/pdf" style="display:none;">
+          <div class="progress" id="ocrProgress">
+            <div class="bar"><i id="ocrBar"></i></div>
+            <div class="msg" id="ocrMsg">読み取り中…</div>
+          </div>
+          <div class="extract-note" id="extractNote"></div>
+
+          <div class="field-grid" style="margin-top:14px;">
+            <div class="field"><label>手付解除期日</label><input type="date" id="dlTetsuke"></div>
+            <div class="field"><label>融資承認取得期日</label><input type="date" id="dlLoanApproval"></div>
+            <div class="field"><label>融資解除期日</label><input type="date" id="dlLoanCancel"></div>
+            <div class="field"><label>引渡日（残代金決済日・予定）</label><input type="date" id="dlHandover"></div>
+          </div>
+
+          <div class="task-list" id="taskListWrap">
+            <div class="tlabel">契約後のタスク一覧（目安日は自動計算・手動修正できます）</div>
+            <div id="taskList"></div>
+          </div>
+
+          <div class="done-row"><button class="done-btn" data-done="keiyaku">🚪 NEXT →</button><span class="done-hint">完了すると次のフェーズが開きます</span></div>
+        </div>
+      </li>
+
+      <li data-phase="sumikae" style="display:none;">
+        <span class="num">--</span>
+        <div class="ph-head">
+          <span class="ph-name" id="sumikaeName">新居の物件検討・ご購入・お引越し</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="sumikae" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">売買契約の前後から、新居の物件検討〜お引越しを進めます。</div>
+        <div class="ph-body">
+          <div class="ph-desc" id="sumikaeDesc"></div>
+          <div id="sumikaeBuy" style="display:none;">
+            <div class="prep">
+              <div class="plabel">進め方（ざっくり）</div>
+              <ul>
+                <li><b>1. 物件検討・内覧</b>　売買契約の前後（買付受領の目処が立った頃）からスタートします</li>
+                <li><b>2. 買付・売買契約</b>　売却金額が確定しているので、確定した資金計画で購入判断ができます</li>
+                <li><b>3. 決済・お引渡し</b>　新居の決済はご自宅の売却決済日以降に設定すると、売却代金を充当できます</li>
+                <li><b>4. お引越し</b>　ご自宅の引渡日までに新居へ。間に合わない場合は仮住まいか「引渡し猶予」を調整します</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://keikoizumi-bot.github.io/Purchase-dashboard/index.html" target="_blank" rel="noopener">購入ダッシュボードを開く →</a>
+              <span class="small-note" style="margin:0;">ご購入の詳細な流れ・スケジュールはこちらで管理します</span>
+            </div>
+            <div class="callout">
+              <span class="clabel">売り先行 × ご購入のポイント</span>
+              <ul>
+                <li>売買契約で売却金額が確定するため、確定した資金計画で新居を探せます。</li>
+                <li>ご自宅の決済日（引渡日）と新居の引渡しがずれる場合は、仮住まいまたは「引渡し猶予」の調整をご相談ください。</li>
+                <li>新居の決済日は、ご自宅の売却決済日以降に設定すると売却代金を充当できます。</li>
+              </ul>
+            </div>
+          </div>
+          <div id="sumikaeRent" style="display:none;">
+            <div class="prep">
+              <div class="plabel">進め方（ざっくり）</div>
+              <ul>
+                <li><b>1. お部屋探し</b>　売買契約が締結できたら本格化します（人気エリアは申込〜入居まで2〜4週間程度）</li>
+                <li><b>2. 申込・入居審査</b>　収入証明などの必要書類は早めにご準備を</li>
+                <li><b>3. 賃貸契約</b>　入居日を引渡日（決済日）に合わせて契約します</li>
+                <li><b>4. お引越し</b>　ご自宅の引渡日までに入居。転出入・郵便転送などの手続きも忘れずに</li>
+              </ul>
+            </div>
+            <div class="callout">
+              <span class="clabel">売り先行 × 賃貸のポイント</span>
+              <ul>
+                <li>賃貸契約の入居日を引渡日（決済日）に合わせると、仮住まいや二重家賃を避けられます。</li>
+                <li>審査に必要な書類（収入証明など）は早めにご準備を。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="sumikae">🚪 NEXT →</button><span class="done-hint">新居へのお引越しの目処が立ったらお引渡しへ</span></div>
+        </div>
+      </li>
+
+      <li data-phase="hikiwatashi">
+        <span class="num">05</span>
+        <div class="ph-head">
+          <span class="ph-name">お引渡し</span>
+          <span class="chip green now-chip" style="display:none;">進行中</span>
+          <span class="chip grey" id="handoverChip">未定</span>
+          <span class="caret">▶</span>
+          <button class="phase-back" data-back="hikiwatashi" title="このフェーズに戻す" style="display:none;">✓</button>
+        </div>
+        <div class="ph-line">残代金の受領・抵当権抹消・所有権移転を行い、鍵をお渡しします。</div>
+        <div class="ph-body">
+          <div class="ph-desc">買主様の融資実行により残代金を受領し、同時にローン残債の一括返済・抵当権抹消・所有権移転の手続き（司法書士が対応します）を行います。管理費・固定資産税等は引渡日を基準に日割りで精算します。着金確認ができたら、鍵と関係書類をお渡しして完了です。おおよそ1〜2時間程度で終了します。</div>
+          <div class="callout">
+            <span class="clabel">ご注意</span>
+            契約書から入る引渡日はあくまで期限（仮の予定）です。実際の決済日は買主様の本審査通過後に最終調整します。
+          </div>
+          <div class="prep">
+            <div class="plabel">ご準備（持ち物）</div>
+            <ul>
+              <li>権利証（登記識別情報通知）</li>
+              <li>実印・印鑑証明書（発行から3ヶ月以内）</li>
+              <li>本人確認書類</li>
+              <li>入金口座の通帳・届出印</li>
+              <li>鍵一式（スペアキー含む）・設備の取扱説明書</li>
+              <li>固定資産税納税通知書（精算用）</li>
+            </ul>
+          </div>
+          <div class="field-grid" style="margin-top:10px;">
+            <div class="field">
+              <label>引渡日（残代金決済日・予定）</label>
+              <input type="date" id="dlHandover2">
+            </div>
+          </div>
+          <div class="done-row"><button class="done-btn" data-done="hikiwatashi">🔑 FINISH</button><span class="done-hint">鍵をお渡ししたら完了です。おつかれさまでした</span></div>
+        </div>
+      </li>
+
+    </ol>
+    <p class="small-note">フェーズの内容を確認したら「🚪 NEXT」で次のフェーズへ進みます（完了済みフェーズの ✓ を押すと戻れます）。</p>
+  </div>
+
+  <!-- ================= view : calendar ================= -->
+  <div id="viewCal" style="display:none;">
+    <div class="cal-cols">
+      <div>
+        <div class="card">
+          <div class="cal-head">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="prevM">‹</button>
+              <button id="nextM">›</button>
+              <button id="todayBtn" class="today-btn">今日</button>
+            </div>
+            <div class="ym" id="ymLabel"></div>
+            <div style="width:60px"></div>
+          </div>
+          <table class="cal">
+            <thead><tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr></thead>
+            <tbody id="calBody"></tbody>
+          </table>
+          <div class="legend">
+            <span><i style="background:var(--cand)"></i>在宅可能日</span>
+            <span><i style="background:var(--confirm)"></i>内見予定</span>
+            <span><i style="background:var(--photo)"></i>撮影・売出</span>
+            <span><i style="background:var(--contract)"></i>契約日</span>
+            <span><i style="background:var(--deadline)"></i>契約上の期日</span>
+            <span><i style="background:var(--task)"></i>タスク</span>
+          </div>
+          <p class="small-note">日付をタップすると、在宅可能日の追加・撮影日・内見予定・契約日の設定ができます。</p>
+        </div>
+
+        <details class="card sch-wrap">
+          <summary>スケジュール一覧 <span class="fq-caret">▶</span>
+            <button class="icon-btn" id="copyScheduleBtn" title="全スケジュールをコピー" style="margin-left:auto;">📋</button>
+          </summary>
+          <div id="scheduleList" style="margin-top:10px;"></div>
+          <p class="small-note">タスクの日付はあくまで目安です。実際の日程はエージェントと調整のうえ確定します。📋 で全スケジュールをコピーできます。</p>
+        </details>
+      </div>
+      <div>
+        <div class="card">
+          <h2><span class="badge gold">お客様</span>在宅可能日（内見受入OK）
+            <button class="icon-btn" id="copyCandBtn" title="在宅可能日をコピー" style="margin-left:auto;">📋</button>
+          </h2>
+          <div class="cand-list" id="candList"></div>
+          <div class="btn-row">
+            <button class="btn btn-line btn-sm" id="previewCandBtn">プレビュー</button>
+          </div>
+          <div class="copy-preview" id="candPreview"></div>
+          <p class="small-note">過ぎた日は自動的に削除されます。📋 でそのままエージェントに共有できます。</p>
+        </div>
+        <div class="card">
+          <h2><span class="badge">エージェント</span>内見予定</h2>
+          <div class="cand-list" id="viewList"></div>
+          <p class="small-note">内見の確定日はエージェントがカレンダーから設定します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="faq" id="faqSection">
+    <summary>FAQ｜よくあるご質問 <span class="fq-caret">▶</span></summary>
+    <div class="faq-body">
+      <details>
+        <summary>売却にかかる費用はどのくらい？</summary>
+        <div class="a">主な費用は、仲介手数料（物件価格の3％＋6万円＋消費税）、印紙税、抵当権抹消の登記費用、ローンの繰上返済手数料などで、合計で物件価格の4％前後が目安です。手残りシミュレーションで概算を確認できます。</div>
+      </details>
+      <details>
+        <summary>住みながら売却できる？</summary>
+        <div class="a">可能です。多くのお客様が居住中のまま売却されています。内見の際はエージェントが立ち会い、ご案内・ご説明を行いますのでご安心ください。空室にしてから売り出す場合と比べ、家具のあるお部屋は生活イメージが伝わりやすいという利点もあります。</div>
+      </details>
+      <details>
+        <summary>ローン残債があっても売却できる？</summary>
+        <div class="a">可能です。お引渡し（決済）の際に、受領した売買代金でローンを一括返済し、同時に抵当権を抹消します。残債が売却額を上回る場合（オーバーローン）は自己資金の充当や住み替えローン等の検討が必要ですので、早めにご相談ください。</div>
+      </details>
+      <details>
+        <summary>売却にはどのくらい期間がかかる？</summary>
+        <div class="a">募集開始から売買契約まで平均3ヶ月程度、お引渡しまで含めると4〜6ヶ月程度が目安です。エリアや価格設定により前後しますので、お急ぎの場合は売出戦略をご相談ください。</div>
+      </details>
+      <details>
+        <summary>売出価格はどうやって決める？</summary>
+        <div class="a">査定額（周辺の成約事例に基づく想定成約価格）をベースに、売却スケジュールのご希望を踏まえてエージェントと相談のうえ決定します。売出後の反響状況（閲覧数・問い合わせ・内見数）を見ながら、必要に応じて見直しをご提案します。</div>
+      </details>
+      <details>
+        <summary>手付金・売買代金はいつ受け取れる？</summary>
+        <div class="a">手付金（物件価格の5％程度）は売買契約時に受領します。残代金はお引渡し（決済）の日に受領し、そこからローン残債の返済等を行った残りが手元に残ります。</div>
+      </details>
+      <details>
+        <summary>売却したら税金はかかる？</summary>
+        <div class="a">売却益（譲渡所得）が出た場合は譲渡所得税の対象ですが、ご自宅の売却では3,000万円特別控除により非課税となるケースが多くあります。適用には翌年の確定申告が必要です。税理士のご紹介も可能ですのでご相談ください。</div>
+      </details>
+      <details>
+        <summary>引渡しまでに退去（引越し）が必要？</summary>
+        <div class="a">原則として、お引渡し日までに退去と残置物の撤去が必要です。住み替え先の都合で間に合わない場合は「引渡し猶予」を契約条件として調整できることもありますので、早めにエージェントへご相談ください。</div>
+      </details>
+      <details>
+        <summary>権利証が見つからない場合は？</summary>
+        <div class="a">権利証（登記識別情報通知）を紛失していても売却は可能ですが、司法書士による本人確認手続き（事前通知制度または資格者代理人による本人確認情報の作成）が別途必要になります。費用と時間がかかるため、早めにご確認ください。</div>
+      </details>
+    </div>
+  </details>
+
+  <footer>
+    <div class="co">株式会社08 Equitas</div>
+    <button class="danger-link" id="resetBtn">すべてのデータをリセット</button>
+  </footer>
+</div>
+
+<!-- day modal -->
+<div class="overlay" id="dayOverlay">
+  <div class="modal">
+    <h3 id="dayModalTitle"></h3>
+    <div id="dayInfo"></div>
+    <div class="past-note" id="pastNote">過去の日付のため、在宅可能日には追加できません（撮影日・内見予定・契約日は設定できます）。</div>
+    <div class="sec-label"><span class="badge gold">お客様</span>在宅可能日（内見受入OK）として追加</div>
+    <div class="slot-btns" id="slotBtns">
+      <button data-slot="full">終日OK</button>
+      <button data-slot="am">午前</button>
+      <button data-slot="pm">午後</button>
+      <button data-slot="custom">時間指定</button>
+    </div>
+    <div class="time-row" id="customTimeRow" style="display:none;">
+      <input type="time" id="candStart" value="10:00">
+      <span>〜</span>
+      <input type="time" id="candEnd" value="12:00">
+    </div>
+    <button class="btn btn-primary" id="candAdd" style="width:100%;">在宅可能日として追加する</button>
+    <hr>
+    <div class="sec-label"><span class="badge navy">エージェント</span>予定として設定（時刻は任意）</div>
+    <div class="agent-row">
+      <input type="time" id="mPhotoTime">
+      <button id="actPhoto"><i style="background:var(--photo)"></i>撮影日にする</button>
+    </div>
+    <div class="agent-row">
+      <input type="time" id="mViewTime">
+      <button id="actViewing"><i style="background:var(--confirm)"></i>内見予定に追加する</button>
+    </div>
+    <div class="agent-row">
+      <input type="time" id="mContractTime">
+      <button id="actContract"><i style="background:var(--contract)"></i>契約日にする</button>
+    </div>
+    <div class="place-row"><input type="url" id="mContractPlace" placeholder="契約の集合場所（GoogleマップのURL・任意）"></div>
+    <div class="actions">
+      <button class="btn btn-line" id="dayCancel">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- congrats modal -->
+<div class="overlay" id="congratsOverlay">
+  <div class="modal congrats">
+    <span class="emoji">🎉</span>
+    <h3>ご売却おめでとうございます</h3>
+    <p>お引渡しまでの長い道のり、おつかれさまでした。<br>次のお住まいや資産のご相談も、引き続きEquitasにお任せください。<br>Equitasのmeetupにもぜひご参加ください。</p>
+    <a class="btn btn-primary" href="#" id="meetupLink">meetupの日程を確認する →</a>
+    <button class="close-link" id="congratsClose">閉じる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================= state ========================= */
+const LS_KEY = 'equitas-sale-dashboard-v1';
+const PURCHASE_URL = 'https://keikoizumi-bot.github.io/Purchase-dashboard/index.html';
+/* ★案件設定：内見依頼フォームの回答スプレッドシート（案件ごとにIDとgidを差し替え） */
+const SHEET_CONFIG = {
+  id: '1S6OXnGHREsOAoiGspwfTS9wCT02AwRWzdkkJ_-VBDh4',
+  gid: '1498449605',
+};
+// 住み替えパターンごとのフェーズ構成
+const PHASE_SETS = {
+  'none':       ['satei','junbi','boshu','hankyo','keiyaku','hikiwatashi'],
+  '':           ['satei','junbi','boshu','hankyo','keiyaku','hikiwatashi'],
+  'sell-first': ['satei','junbi','boshu','hankyo','keiyaku','sumikae','hikiwatashi'],
+  'buy-first':  ['satei','pkounyu','junbi','boshu','hankyo','keiyaku','hikiwatashi'],
+};
+const ALL_PHASES = ['satei','pkounyu','junbi','boshu','hankyo','keiyaku','sumikae','hikiwatashi'];
+function phaseOrder(){ return PHASE_SETS[(state.pattern && state.pattern.type) || 'none'] || PHASE_SETS['none']; }
+// 契約後の自動計算タスク（売主向け）
+const TASK_DEFS = [
+  {key:'teito',   name:'銀行へ抵当権抹消・全額繰上返済の連絡', base:'contract', offset:+7, rule:'契約日 +7日',
+   note:'ローンが残っている場合、決済日の2〜3週間前までに銀行へ全額繰上返済の申し出が必要です。早めにご連絡ください。'},
+  {key:'shonin',  name:'買主様ローン本審査の承認確認', base:'loanApproval', offset:0, rule:'融資承認取得期日',
+   note:'買主様の住宅ローン本審査の承認を確認します。承認されない場合は融資特約により契約が白紙解除となる可能性があります。'},
+  {key:'chosei',  name:'決済日の最終調整', base:'handover', offset:-21, rule:'引渡日 −21日',
+   note:'買主様の融資実行日に合わせて、決済日（お引渡し日）を最終調整します。'},
+  {key:'shiho',   name:'司法書士へ必要書類の準備', base:'handover', offset:-14, rule:'引渡日 −14日（目安）',
+   note:'権利証（登記識別情報）・実印・印鑑証明書・本人確認書類などを準備します。権利証を紛失している場合は事前手続きが必要なため、早めにご確認を。'},
+  {key:'hikkoshi',name:'お引越し・退去の完了', base:'handover', offset:-7, rule:'引渡日 −7日（居住中の場合）',
+   note:'お引渡しまでに退去と残置物の撤去を完了します。付帯設備表に記載のない物は残せませんのでご注意ください。'},
+  {key:'lifeline',name:'ライフライン等の解約・住所変更手続き', base:'handover', offset:-7, rule:'引渡日 −7日',
+   note:'電気・水道・ガス・インターネットの解約（引渡日での精算）、郵便の転送手続きなどを行います。'},
+  {key:'seisan',  name:'管理費・固定資産税等の精算確認', base:'handover', offset:-3, rule:'引渡日 −3日',
+   note:'引渡日を基準に日割りで精算します。事前にお渡しする精算書の内容をご確認ください。'},
+  {key:'kessai',  name:'決済・お引渡し', base:'handover', offset:0, rule:'引渡日 当日',
+   note:'残代金の受領・ローン一括返済・抵当権抹消・所有権移転・鍵のお引渡しを行います。持ち物：権利証・実印・印鑑証明書・通帳・鍵一式など。'},
+];
+const SIMPLE_KEYS = ['kaitsuke'];
+const SIMPLE_LABELS = {kaitsuke:'買付受領'};
+const LINKS = { meetupLink:'' };
+const PATTERN_ADVICE = {
+  'none':            'ご売却のみのお取引です。査定からお引渡しまで、平均4〜6ヶ月のスケジュールで進めます。',
+  'sell-first|':     '【売り先行】先に売却を確定させてから住み替えるパターンです。下のフローに「新居の物件検討・ご購入・お引越し」を追加しました（売買契約の前後からスタートします）。「次の住まい」で購入か賃貸かをお選びいただくと、進め方のご案内が表示されます。',
+  'sell-first|buy':  '【売り先行 × ご購入】先に売却を確定させてから購入を進めるパターンです。資金が確定してから購入できる安心感がありますが、お引渡しまでに新居が決まらない場合は仮住まいが必要になることがあります。下のフローに「新居の物件検討・ご購入・お引越し」を追加しました。売買契約の前後からスタートし、購入ダッシュボードとつながります。',
+  'sell-first|rent': '【売り先行 × 賃貸へ】先に売却し、次は賃貸にお住まいになるパターンです。賃貸契約の入居日とお引渡し日をうまく合わせることで、仮住まいや二重家賃を避けられます。下のフローに「新居の物件検討・お引越し（賃貸）」を追加しました。売買契約の前後からお部屋探しを本格化します。',
+  'buy-first|buy':   '【買い先行】先に新居を確保してから売却するパターンです。仮住まいが不要でお引越しは1回で済みますが、売却が長引くと二重ローン・資金繰りの負担が生じます。下のフローの査定の後に「新居の物件検討・ご購入・お引越し」を追加しました。新居へのお引越し完了後、空室の状態で売出準備に入ります。',
+  'buy-first|rent':  '【買い先行】先に新居を確保してから売却するパターンです。仮住まいが不要でお引越しは1回で済みますが、売却が長引くと二重ローン・資金繰りの負担が生じます。下のフローの査定の後に「新居の物件検討・ご購入・お引越し」を追加しました。新居へのお引越し完了後、空室の状態で売出準備に入ります。',
+};
+
+let state = {
+  pattern:{type:'', next:''},
+  assessments:[],           // {id, company, amount, note}
+  sim:{satei:'', suisho:'', tsuyoki:'', loan:''},
+  photoDate:'', photoTime:'',
+  listingDate:'', listingPrice:'',
+  candidates:[],            // 在宅可能日 {id,date,slot,start,end}
+  viewings:[],              // 内見予定 {date,time}
+  hankyo:[],                // {date, views, inq, req}
+  sheetCache:null,          // {fetchedAt, rows:[{d,t,cands,attr,shinsa}]} 匿名化済みの内見依頼
+  contractDate:'', contractTime:'', contractPlace:'',
+  deadlines:{loanApproval:'', loanCancel:'', handover:'', tetsuke:''},
+  autoSrc:{loanApproval:false, loanCancel:false, handover:false, tetsuke:false, contract:false},
+  tasks:{},                 // key -> {date, manual, done}
+  currentPhase:'satei',
+};
+try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if(s) state = Object.assign(state, s); }catch(e){}
+if(!state.autoSrc) state.autoSrc = {};
+if(!state.pattern) state.pattern = {type:'', next:''};
+if(!Array.isArray(state.assessments)) state.assessments = [];
+if(!Array.isArray(state.viewings)) state.viewings = [];
+if(!Array.isArray(state.hankyo)) state.hankyo = [];
+if(!state.sim) state.sim = {satei:'', suisho:'', tsuyoki:'', loan:''};
+// 旧バージョン（単一価格）からの移行
+if(state.sim.price !== undefined && state.sim.suisho === undefined){
+  state.sim = {satei:'', suisho: state.sim.price || '', tsuyoki:'', loan: state.sim.loan || ''};
+}
+if(!state.currentPhase || (!ALL_PHASES.includes(state.currentPhase) && state.currentPhase !== 'done')) state.currentPhase = 'satei';
+if(state.currentPhase !== 'done' && !phaseOrder().includes(state.currentPhase)) state.currentPhase = 'satei';
+
+let viewDate = new Date(); viewDate.setDate(1);
+let pendingDate = null;
+let pendingSlot = 'full';
+let openPhase = state.currentPhase === 'done' ? '' : state.currentPhase;
+
+/* ========================= utils ========================= */
+const $ = id => document.getElementById(id);
+const WD = ['日','月','火','水','木','金','土'];
+const pad = n => String(n).padStart(2,'0');
+function fmtISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayISO(){ return fmtISO(new Date()); }
+function parseISO(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function fmtJP(s, withYear=true){
+  if(!s) return '';
+  const d = parseISO(s);
+  return (withYear? d.getFullYear()+'年':'') + (d.getMonth()+1)+'月'+d.getDate()+'日('+WD[d.getDay()]+')';
+}
+function addDays(s, n){ const d = parseISO(s); d.setDate(d.getDate()+n); return fmtISO(d); }
+function slotLabel(c){
+  if(c.slot==='full') return '終日OK';
+  if(c.slot==='am') return '午前';
+  if(c.slot==='pm') return '午後';
+  return (c.start||'')+'〜'+(c.end||'');
+}
+function fmtMan(n){
+  if(n==null || isNaN(n)) return '−';
+  const neg = n < 0; n = Math.abs(Math.round(n));
+  let s;
+  if(n >= 10000){
+    const oku = Math.floor(n/10000), man = n%10000;
+    s = oku+'億'+(man? man.toLocaleString()+'万':'')+'円';
+  }else s = n.toLocaleString()+'万円';
+  return (neg?'−':'')+s;
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast('コピーしました');
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ========================= tasks ========================= */
+function baseDate(def){
+  if(def.base==='contract') return state.contractDate;
+  if(def.base==='loanApproval') return state.deadlines.loanApproval;
+  return state.deadlines.handover;
+}
+function recomputeTasks(){
+  TASK_DEFS.forEach(def=>{
+    const t = state.tasks[def.key] || (state.tasks[def.key] = {date:'', manual:false, done:false});
+    const b = baseDate(def);
+    if(!t.manual) t.date = b ? addDays(b, def.offset) : '';
+  });
+  SIMPLE_KEYS.forEach(k=>{ if(!state.tasks[k]) state.tasks[k] = {date:'', manual:true, done:false}; });
+}
+
+/* ========================= events for calendar ========================= */
+function collectEvents(){
+  const ev = {};
+  const push = (date,label,color)=>{ if(!date) return; (ev[date]=ev[date]||[]).push({label,color}); };
+  state.candidates.forEach((c,i)=> push(c.date, '在宅OK '+slotLabel(c), 'var(--cand)'));
+  state.viewings.forEach(v=> push(v.date, '内見'+(v.time?' '+v.time:''), 'var(--confirm)'));
+  if(state.photoDate) push(state.photoDate, '写真撮影'+(state.photoTime?' '+state.photoTime:''), 'var(--photo)');
+  if(state.listingDate) push(state.listingDate, '売出開始', 'var(--photo)');
+  if(state.contractDate) push(state.contractDate, '売買契約'+(state.contractTime?' '+state.contractTime:''), 'var(--contract)');
+  push(state.deadlines.tetsuke,'手付解除期日','var(--deadline)');
+  push(state.deadlines.loanApproval,'融資承認取得期日','var(--deadline)');
+  push(state.deadlines.loanCancel,'融資解除期日','var(--deadline)');
+  push(state.deadlines.handover,'引渡日','var(--deadline)');
+  SIMPLE_KEYS.forEach(k=>{
+    const t = state.tasks[k];
+    if(t && t.date && !t.done) push(t.date, SIMPLE_LABELS[k], 'var(--task)');
+  });
+  TASK_DEFS.forEach(def=>{
+    const t = state.tasks[def.key];
+    if(!t || !t.date || t.done) return;
+    if(def.key==='kessai' && t.date===state.deadlines.handover) return;
+    if(def.key==='shonin' && t.date===state.deadlines.loanApproval) return;
+    push(t.date, def.name, 'var(--task)');
+  });
+  return ev;
+}
+
+/* ========================= render ========================= */
+function render(){
+  const today = todayISO();
+  state.candidates = state.candidates.filter(c => c.date >= today);
+  recomputeTasks();
+  renderPattern();
+  renderSim();
+  renderAssessments();
+  renderPhases();
+  renderCalendar();
+  renderCandidates();
+  renderViewings();
+  renderHankyo();
+  renderSheet();
+  renderTaskList();
+  renderFields();
+  renderSchedule();
+  save();
+}
+
+function renderPattern(){
+  document.querySelectorAll('[data-ptype]').forEach(b=> b.classList.toggle('sel', b.dataset.ptype===state.pattern.type));
+  document.querySelectorAll('[data-pnext]').forEach(b=> b.classList.toggle('sel', b.dataset.pnext===state.pattern.next));
+  $('nextRow').style.display = state.pattern.type==='sell-first' ? 'flex' : 'none';
+  const adv = $('patternAdvice');
+  let key = '';
+  if(state.pattern.type==='none') key = 'none';
+  else if(state.pattern.type==='buy-first') key = 'buy-first|buy';
+  else if(state.pattern.type==='sell-first' && state.pattern.next) key = 'sell-first|'+state.pattern.next;
+  if(key && PATTERN_ADVICE[key]){ adv.textContent = PATTERN_ADVICE[key]; adv.style.display='block'; }
+  else adv.style.display='none';
+}
+
+function simCol(p, loan){
+  if(!p || p<=0) return null;
+  const chukai = Math.round((p*0.03+6)*1.1);
+  const inshi = p>5000 ? 3 : 1;
+  const massho = loan>0 ? 5 : 2;
+  return {p, chukai, inshi, massho, tez: p - loan - chukai - inshi - massho};
+}
+function renderSim(){
+  const loan = parseFloat(state.sim.loan) || 0;
+  const box = $('simResult');
+  const defs = [
+    {key:'satei',   label:'査定（早期）', rec:false},
+    {key:'suisho',  label:'推奨',        rec:true},
+    {key:'tsuyoki', label:'強気',        rec:false},
+  ];
+  const cols = defs.map(d=> ({...d, c: simCol(parseFloat(state.sim[d.key]), loan)}));
+  if(!cols.some(x=>x.c)){
+    box.innerHTML = '<div class="empty">査定レポートの3つの価格（またはいずれか）を入力すると、それぞれの手残り額を比較できます。</div>';
+    return;
+  }
+  const cell = (fn, cls)=> cols.map(x=> `<td${cls?` class="${cls}"`:''}>${x.c ? fn(x.c) : '−'}</td>`).join('');
+  const anyOver = cols.some(x=> x.c && x.c.tez < 0);
+  box.innerHTML = `<table class="simt">
+    <thead><tr><th></th>${cols.map(x=>`<th${x.rec?' class="rec"':''}>${x.label}${x.rec?'★':''}</th>`).join('')}</tr></thead>
+    <tbody>
+      <tr><td>売却価格</td>${cell(c=>fmtMan(c.p))}</tr>
+      <tr><td>仲介手数料（3％＋6万＋税）</td>${cell(c=>'−'+fmtMan(c.chukai))}</tr>
+      <tr><td>印紙・抵当権抹消等（概算）</td>${cell(c=>'−'+fmtMan(c.inshi+c.massho))}</tr>
+      <tr><td>ローン残債の返済</td>${cell(()=> loan? '−'+fmtMan(loan) : '−')}</tr>
+      <tr class="total"><td>手残り（概算）</td>${cols.map(x=>`<td${x.c&&x.c.tez<0?' class="minus"':''}>${x.c?fmtMan(x.c.tez):'−'}</td>`).join('')}</tr>
+    </tbody></table>
+    ${anyOver ? '<div style="font-size:11px;color:var(--deadline);margin-top:6px;">残債が売却額を上回る価格帯があります（オーバーローン）。自己資金の充当や住み替えローン等の選択肢がありますので、エージェントへご相談ください。</div>' : ''}`;
+}
+
+function renderAssessments(){
+  const grid = $('assessGrid');
+  if(!state.assessments.length){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">まだ査定がありません。当社の査定や、他社の査定書を追加して比較しましょう。</div>';
+  }else{
+    const amounts = state.assessments.map(a=>parseFloat(a.amount)||0);
+    const max = Math.max(...amounts);
+    grid.innerHTML = '';
+    state.assessments.forEach((a,i)=>{
+      const isTop = max>0 && (parseFloat(a.amount)||0)===max;
+      const card = document.createElement('div');
+      card.className = 'assess-card'+(isTop?' top':'');
+      card.innerHTML = `
+        <button class="del-assess" title="削除">✕</button>
+        <div class="alabel">${String.fromCharCode(65+i)}${isTop?'<span class="top-badge">最高値</span>':''}</div>
+        <input type="text" class="a-company" placeholder="社名（例：当社）" value="${esc(a.company)}">
+        <div class="amt-row"><input type="number" class="a-amount" placeholder="査定額" min="0" value="${esc(a.amount)}"><span class="unit">万円</span></div>
+        <input type="text" class="a-note" placeholder="メモ（根拠・条件など）" value="${esc(a.note)}">`;
+      card.querySelector('.del-assess').onclick = ()=>{ state.assessments.splice(i,1); render(); };
+      card.querySelector('.a-company').onchange = e=>{ a.company = e.target.value; save(); };
+      card.querySelector('.a-amount').onchange = e=>{ a.amount = e.target.value; render(); };
+      card.querySelector('.a-note').onchange = e=>{ a.note = e.target.value; save(); };
+      grid.appendChild(card);
+    });
+  }
+}
+
+function renderPhases(){
+  const order = phaseOrder();
+  const ol = $('phaseList');
+  // パターンに応じてフェーズを並べ替え・番号振り直し・表示切替
+  order.forEach((key,i)=>{
+    const li = ol.querySelector(`li[data-phase="${key}"]`);
+    if(!li) return;
+    li.style.display = '';
+    li.querySelector('.num').textContent = pad(i);
+    ol.appendChild(li);
+  });
+  ol.querySelectorAll(':scope>li').forEach(li=>{
+    if(!order.includes(li.dataset.phase)) li.style.display = 'none';
+  });
+  // 新居の物件検討フェーズの文言（次の住まいの選択で変化）
+  const sn = $('sumikaeName');
+  if(sn){
+    const nx = state.pattern.next;
+    if(nx === 'rent'){
+      sn.textContent = '新居の物件検討・お引越し（賃貸）';
+      $('sumikaeBuy').style.display = 'none'; $('sumikaeRent').style.display = '';
+      $('sumikaeDesc').textContent = '売買契約が締結でき、お引渡し日（決済日）の目処が立ったら、次のお住まい（賃貸）探しを本格化します。入居日を引渡日に合わせることで、仮住まいや二重家賃を避けられます。';
+    }else if(nx === 'buy'){
+      sn.textContent = '新居の物件検討・ご購入・お引越し';
+      $('sumikaeBuy').style.display = ''; $('sumikaeRent').style.display = 'none';
+      $('sumikaeDesc').textContent = '売買契約で売却金額が確定したら、確定した資金計画をもとに新居の物件検討〜ご購入〜お引越しを進めます。物件探しは売買契約の前後（買付受領の目処が立った頃）からスタートするのがおすすめです。ご購入の詳細スケジュールは購入ダッシュボードで管理します。';
+    }else{
+      sn.textContent = '新居の物件検討・ご購入・お引越し';
+      $('sumikaeBuy').style.display = 'none'; $('sumikaeRent').style.display = 'none';
+      $('sumikaeDesc').textContent = '売買契約の前後から、次のお住まい探しを本格化します。ページ上部の「次の住まい」で購入か賃貸かをお選びいただくと、進め方のご案内が表示されます。';
+    }
+  }
+  const curIdx = state.currentPhase === 'done' ? order.length : order.indexOf(state.currentPhase);
+  ol.querySelectorAll(':scope>li').forEach(li=>{
+    const key = li.dataset.phase;
+    const idx = order.indexOf(key);
+    li.classList.toggle('open', key === openPhase);
+    li.classList.toggle('passed', idx >= 0 && idx < curIdx);
+    li.querySelector('.now-chip').style.display = (key === state.currentPhase) ? '' : 'none';
+    li.querySelector('.phase-back').style.display = (idx >= 0 && idx < curIdx) ? '' : 'none';
+    const dr = li.querySelector('.done-row');
+    if(dr) dr.style.display = (key === state.currentPhase) ? '' : 'none';
+  });
+
+  // chips
+  const sc = $('sateiChip');
+  if(state.assessments.length){ sc.className='chip orange'; sc.textContent='査定 '+state.assessments.length+'件 比較中'; }
+  else { sc.className='chip grey'; sc.textContent='未定'; }
+
+  const pc = $('photoChip');
+  if(state.photoDate){ pc.className='chip green'; pc.textContent='撮影 '+fmtJP(state.photoDate,false)+(state.photoTime?' '+state.photoTime:''); }
+  else { pc.className='chip grey'; pc.textContent='未定'; }
+
+  const lc = $('listChip');
+  if(state.listingDate){
+    lc.className='chip blue';
+    lc.textContent = (state.listingDate<=todayISO() ? '掲載中 ' : '掲載予定 ')+fmtJP(state.listingDate,false)+'〜'+(state.listingPrice?'　'+Number(state.listingPrice).toLocaleString()+'万円':'');
+  }else { lc.className='chip grey'; lc.textContent='未定'; }
+
+  const vc = $('viewChip');
+  const upcoming = state.viewings.filter(v=>v.date>=todayISO());
+  const reqCount = (state.sheetCache && state.sheetCache.rows) ? state.sheetCache.rows.length : 0;
+  if(upcoming.length){ vc.className='chip green'; vc.textContent='内見 '+upcoming.length+'件'; }
+  else if(reqCount){ vc.className='chip orange'; vc.textContent='内見依頼 '+reqCount+'件'; }
+  else if(state.candidates.length){ vc.className='chip orange'; vc.textContent='在宅OK '+state.candidates.length+'件 登録済'; }
+  else { vc.className='chip grey'; vc.textContent='未定'; }
+
+  const cchip = $('contractChip');
+  if(state.contractDate){ cchip.className='chip blue'; cchip.textContent=fmtJP(state.contractDate,false)+(state.contractTime?' '+state.contractTime:''); }
+  else { cchip.className='chip grey'; cchip.textContent='未定'; }
+
+  const hchip = $('handoverChip');
+  if(state.deadlines.handover){ hchip.className='chip blue'; hchip.textContent=fmtJP(state.deadlines.handover,false)+'（予定）'; }
+  else { hchip.className='chip grey'; hchip.textContent='未定'; }
+
+  const sum = $('candSummary');
+  sum.innerHTML = state.candidates.length
+    ? state.candidates.map((c,i)=>`<div><span class="rank">在宅OK</span>${fmtJP(c.date)}　${slotLabel(c)}</div>`).join('')
+    : '';
+  const vsum = $('viewSummary');
+  const vs = [...state.viewings].sort((a,b)=>a.date.localeCompare(b.date));
+  vsum.innerHTML = vs.length
+    ? vs.map(v=>`<div><span class="rank" style="color:#3d6b4f;">内見予定</span>${fmtJP(v.date)}${v.time?'　'+v.time+'〜':''}</div>`).join('')
+    : '';
+}
+
+function renderCalendar(){
+  const y = viewDate.getFullYear(), m = viewDate.getMonth();
+  $('ymLabel').textContent = y+'年 '+(m+1)+'月';
+  const first = new Date(y,m,1);
+  const start = new Date(first); start.setDate(1-first.getDay());
+  const tISO = todayISO();
+  const ev = collectEvents();
+  let html = '';
+  const d = new Date(start);
+  for(let w=0;w<6;w++){
+    html += '<tr>';
+    for(let i=0;i<7;i++){
+      const iso = fmtISO(d);
+      const other = d.getMonth()!==m;
+      const cls = [other?'other':'', i===0?'sun':'', i===6?'sat':'', iso===tISO?'today':'', iso<tISO?'past':''].join(' ');
+      const dayEvents = ev[iso]||[];
+      const cellTitle = dayEvents.length ? ` title="${dayEvents.map(x=>x.label).join(' ／ ')}"` : '';
+      html += `<td class="${cls}" data-date="${iso}"${cellTitle}><span class="d">${d.getDate()}</span>`;
+      dayEvents.slice(0,3).forEach(e=> html += `<span class="ev" style="background:${e.color}" title="${e.label}">${e.label}</span>`);
+      if(dayEvents.length>3) html += `<span style="font-size:9px;color:var(--sub)" title="${dayEvents.slice(3).map(x=>x.label).join(' ／ ')}">+${dayEvents.length-3}</span>`;
+      html += '</td>';
+      d.setDate(d.getDate()+1);
+    }
+    html += '</tr>';
+    if(d.getMonth()!==m && w>=4) break;
+  }
+  $('calBody').innerHTML = html;
+  $('calBody').querySelectorAll('td').forEach(td=>{
+    td.addEventListener('click', ()=> onDayClick(td.dataset.date));
+  });
+}
+
+function renderCandidates(){
+  const list = $('candList');
+  if(!state.candidates.length){
+    list.innerHTML = '<div class="empty">まだ登録がありません。カレンダーの日付をタップして、内見を受け入れられる日を追加してください。</div>';
+    return;
+  }
+  list.innerHTML = '';
+  state.candidates.forEach((c,i)=>{
+    const div = document.createElement('div');
+    div.className = 'cand-item';
+    div.innerHTML = `
+      <span class="rank">在宅OK</span>
+      <span class="txt">${fmtJP(c.date)}　${slotLabel(c)}</span>
+      <button class="del" title="削除">✕</button>`;
+    div.querySelector('.del').onclick = ()=>{ state.candidates.splice(i,1); render(); };
+    list.appendChild(div);
+  });
+}
+
+function renderViewings(){
+  const list = $('viewList');
+  const vs = [...state.viewings].sort((a,b)=>a.date.localeCompare(b.date));
+  if(!vs.length){
+    list.innerHTML = '<div class="empty">内見予定はまだありません。</div>';
+    return;
+  }
+  list.innerHTML = '';
+  vs.forEach(v=>{
+    const div = document.createElement('div');
+    div.className = 'cand-item';
+    div.innerHTML = `
+      <span class="rank view">内見</span>
+      <span class="txt">${fmtJP(v.date)}${v.time?'　'+v.time+'〜':''}</span>
+      <button class="del" title="削除">✕</button>`;
+    div.querySelector('.del').onclick = ()=>{
+      const idx = state.viewings.findIndex(x=>x.date===v.date && x.time===v.time);
+      if(idx>=0) state.viewings.splice(idx,1);
+      render();
+    };
+    list.appendChild(div);
+  });
+}
+
+function renderHankyo(){
+  const box = $('hankyoList');
+  const hs = [...state.hankyo].sort((a,b)=>a.date.localeCompare(b.date));
+  if(!hs.length){ box.innerHTML = '<div class="empty">まだ記録がありません。週ごとの反響を記録すると推移が見えます。</div>'; return; }
+  const maxV = Math.max(...hs.map(h=>h.views||0), 1);
+  box.innerHTML = `<table class="hankyo">
+    <thead><tr><th>週</th><th>閲覧数</th><th style="width:32%;"></th><th>問合せ</th><th>内見申込</th><th></th></tr></thead>
+    <tbody>${hs.map(h=>{
+      const w = Math.round((h.views||0)/maxV*100);
+      return `<tr data-hd="${h.date}">
+        <td>${fmtJP(h.date,false)}</td>
+        <td style="text-align:right;font-weight:700;">${h.views||0}</td>
+        <td><div class="bar-bg"><i style="width:${w}%;"></i></div></td>
+        <td style="text-align:center;">${h.inq||0}</td>
+        <td style="text-align:center;">${h.req||0}</td>
+        <td><button class="hdel" title="削除">✕</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  box.querySelectorAll('tr[data-hd]').forEach(tr=>{
+    tr.querySelector('.hdel').onclick = ()=>{
+      const idx = state.hankyo.findIndex(h=>h.date===tr.dataset.hd);
+      if(idx>=0) state.hankyo.splice(idx,1);
+      render();
+    };
+  });
+}
+
+/* ========================= 反響状況（内見依頼フォームのスプレッドシート連携） ========================= */
+function fmtDT(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return '';
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+// 希望日時の自由記述から日付・時刻を推定（例: 2026/07/26 10:00 ／ 7/26 10時 ／ 7月26日午前）
+function parseCandDate(s){
+  if(!s) return null;
+  s = z2h(String(s));
+  let y = null, mo = null, d = null;
+  let m = s.match(/(20\d{2})[\/年.\-](\d{1,2})[\/月.\-](\d{1,2})/);
+  if(m){ y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else{
+    m = s.match(/(\d{1,2})[\/月](\d{1,2})/);
+    if(m){ mo = +m[1]; d = +m[2]; }
+  }
+  if(!mo || !d || mo<1 || mo>12 || d<1 || d>31) return null;
+  const now = new Date();
+  if(y == null){
+    y = now.getFullYear();
+    const cand = new Date(y, mo-1, d);
+    const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate()-60);
+    if(cand < cutoff) y++;
+  }
+  if(y < 2000 || y > 2100) return null;
+  const t = s.replace(m[0],'').match(/(\d{1,2})[:：時](\d{2})?/);
+  const time = t ? pad(parseInt(t[1],10))+':'+(t[2]||'00') : '';
+  return {date: y+'-'+pad(mo)+'-'+pad(d), time};
+}
+async function fetchSheetData(silent){
+  const btn = $('sheetFetchBtn');
+  if(btn){ btn.disabled = true; btn.textContent = '🔄 取得中…'; }
+  try{
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_CONFIG.id}/gviz/tq?tqx=out:json&gid=${SHEET_CONFIG.gid}`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text = await res.text();
+    const json = JSON.parse(text.slice(text.indexOf('(')+1, text.lastIndexOf(')')));
+    let cols = (json.table.cols||[]).map(c=>String(c.label||'').replace(/[\s　]/g,''));
+    let dataRows = json.table.rows || [];
+    // ヘッダー行がデータ側に入っているケースへの対応
+    if(!cols.some(l=>l.includes('タイムスタンプ')) && dataRows.length){
+      cols = (dataRows[0].c||[]).map(c=>String((c&&c.v)||'').replace(/[\s　]/g,''));
+      dataRows = dataRows.slice(1);
+    }
+    const fi = key => cols.findIndex(l=>l.includes(key));
+    const idx = {
+      ts: fi('タイムスタンプ'), attr: fi('属性'),
+      c1: fi('第1候補'), c2: fi('第2候補'), c3: fi('第3候補'),
+      shinsa: cols.findIndex(l=>l.includes('仮審査') && !l.includes('詳細')),
+    };
+    const val = c=>{
+      if(!c) return '';
+      if(typeof c.v === 'string' && c.v.startsWith('Date(')){
+        const n = c.v.slice(5,-1).split(',').map(Number);
+        return n[0]+'/'+pad(n[1]+1)+'/'+pad(n[2])+(n.length>3 ? ' '+pad(n[3]||0)+':'+pad(n[4]||0) : '');
+      }
+      if(c.f != null) return String(c.f);
+      if(c.v == null) return '';
+      return String(c.v);
+    };
+    // 匿名化：受付日時・希望候補・属性・仮審査のみ保持（社名・氏名・連絡先は保存しない）
+    const rows = dataRows.map(r=>{
+      const c = r.c || [];
+      const tsRaw = idx.ts >= 0 ? val(c[idx.ts]) : '';
+      const tm = tsRaw.match(/(20\d{2})\/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+      return {
+        d: tm ? tm[1]+'-'+pad(+tm[2])+'-'+pad(+tm[3]) : '',
+        t: tm && tm[4] ? pad(+tm[4])+':'+tm[5] : '',
+        cands: [idx.c1,idx.c2,idx.c3].map(i=> i>=0 ? val(c[i]) : '').filter(Boolean),
+        attr: idx.attr >= 0 ? val(c[idx.attr]) : '',
+        shinsa: idx.shinsa >= 0 ? val(c[idx.shinsa]) : '',
+      };
+    }).filter(r=>r.d);
+    state.sheetCache = {fetchedAt: new Date().toISOString(), rows};
+    save();
+    renderSheet();
+    renderPhases();
+    if(!silent) toast('反響状況を更新しました（'+rows.length+'件）');
+  }catch(e){
+    console.warn('シート取得に失敗', e);
+    if(!silent) toast('取得に失敗しました。通信環境をご確認ください');
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = '🔄 最新の反響を取得'; }
+  }
+}
+function reflectRequest(r){
+  for(const c of r.cands){
+    const p = parseCandDate(c);
+    if(p){
+      if(state.viewings.some(v=>v.date===p.date && v.time===p.time)){
+        toast('この日時はすでに内見予定に登録されています');
+        return;
+      }
+      state.viewings.push({date:p.date, time:p.time});
+      state.viewings.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+      toast('内見予定に追加しました：'+fmtJP(p.date)+(p.time?' '+p.time:''));
+      render();
+      return;
+    }
+  }
+  toast('希望日時を読み取れませんでした。カレンダーから設定してください');
+}
+function renderSheet(){
+  const fa = $('sheetFetchedAt');
+  const stats = $('sheetStats'), weekly = $('sheetWeekly'), list = $('sheetList');
+  if(!fa) return;
+  const cache = state.sheetCache;
+  fa.textContent = cache && cache.fetchedAt ? '最終取得：'+fmtDT(cache.fetchedAt) : 'まだ取得していません';
+  if(!cache || !cache.rows || !cache.rows.length){
+    stats.innerHTML = ''; weekly.innerHTML = '';
+    list.innerHTML = '<div class="empty">まだ内見依頼はありません。フォームに回答が入ると、ここに表示されます。</div>';
+    return;
+  }
+  const rows = [...cache.rows].sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+  const today = todayISO();
+  const last7 = rows.filter(r=>r.d >= addDays(today,-6)).length;
+  const shinsaAri = rows.filter(r=>/あり|有/.test(r.shinsa)).length;
+  stats.innerHTML = `<div class="sheet-stats">
+    <div class="sstat"><div class="sk">内見依頼 累計</div><div class="sv">${rows.length}<span style="font-size:11px;">件</span></div></div>
+    <div class="sstat"><div class="sk">直近7日</div><div class="sv">${last7}<span style="font-size:11px;">件</span></div></div>
+    <div class="sstat"><div class="sk">仮審査あり</div><div class="sv">${shinsaAri}<span style="font-size:11px;">件</span></div></div>
+  </div>`;
+  // 週次推移（日曜始まり）
+  const wk = {};
+  rows.forEach(r=>{
+    const dt = parseISO(r.d);
+    const ws = new Date(dt); ws.setDate(dt.getDate()-dt.getDay());
+    const k = fmtISO(ws);
+    wk[k] = (wk[k]||0)+1;
+  });
+  const keys = Object.keys(wk).sort();
+  const maxW = Math.max(...keys.map(k=>wk[k]), 1);
+  weekly.innerHTML = `<table class="hankyo"><thead><tr><th>週（日曜〜）</th><th>依頼数</th><th style="width:40%;"></th></tr></thead><tbody>${
+    keys.map(k=>`<tr><td>${fmtJP(k,false)}〜</td><td style="text-align:right;font-weight:700;">${wk[k]}</td><td><div class="bar-bg"><i style="width:${Math.round(wk[k]/maxW*100)}%;"></i></div></td></tr>`).join('')
+  }</tbody></table>`;
+  // 依頼一覧（匿名化表示）
+  list.innerHTML = rows.map((r,i)=>`
+    <div class="req-item">
+      <span class="rdate">📩 ${fmtJP(r.d,false)}受付</span>
+      <span class="rmeta">希望：${esc(r.cands[0]||'未記入')}${r.cands.length>1?`（ほか${r.cands.length-1}候補）`:''}${r.attr?`　／　属性：${esc(r.attr)}`:''}${r.shinsa?`　／　仮審査：${esc(r.shinsa)}`:''}</span>
+      <button class="rbtn" data-req="${i}">内見予定に反映 →</button>
+    </div>`).join('');
+  list.querySelectorAll('[data-req]').forEach(b=>{
+    b.onclick = ()=> reflectRequest(rows[+b.dataset.req]);
+  });
+}
+
+function renderTaskList(){
+  const box = $('taskList');
+  box.innerHTML = '';
+  TASK_DEFS.forEach(def=>{
+    const t = state.tasks[def.key];
+    const row = document.createElement('div');
+    row.className = 't-row'+(t.done?' done':'');
+    row.innerHTML = `
+      <input type="checkbox" ${t.done?'checked':''} title="完了にする">
+      <span class="t-name" title="${esc(def.note)}">${def.name}</span>
+      <span class="t-rule">${def.rule}</span>
+      <input type="date" value="${t.date||''}">`;
+    row.querySelector('input[type=checkbox]').onchange = e=>{ t.done = e.target.checked; render(); };
+    row.querySelector('input[type=date]').onchange = e=>{ t.date = e.target.value; t.manual = true; render(); };
+    box.appendChild(row);
+  });
+}
+
+function candidateText(){
+  const lines = [];
+  lines.push('【内見受入可能日のご連絡】');
+  lines.push('');
+  if(!state.candidates.length) lines.push('（登録なし）');
+  state.candidates.forEach(c=>{
+    lines.push('・'+fmtJP(c.date)+' '+slotLabel(c));
+  });
+  lines.push('');
+  lines.push('上記の日程で内見のご調整をお願いいたします。');
+  return lines.join('\n');
+}
+
+function renderFields(){
+  const setD = (id, val, auto)=>{
+    const el = $(id); if(!el) return;
+    el.value = val || '';
+    el.classList.toggle('auto-filled', !!auto);
+  };
+  setD('dlTetsuke', state.deadlines.tetsuke, state.autoSrc.tetsuke);
+  setD('dlLoanApproval', state.deadlines.loanApproval, state.autoSrc.loanApproval);
+  setD('dlLoanCancel', state.deadlines.loanCancel, state.autoSrc.loanCancel);
+  setD('dlHandover', state.deadlines.handover, state.autoSrc.handover);
+  setD('dlHandover2', state.deadlines.handover, state.autoSrc.handover);
+  $('listingDate').value = state.listingDate || '';
+  $('listingPrice').value = state.listingPrice || '';
+  $('simSatei').value = state.sim.satei || '';
+  $('simSuisho').value = state.sim.suisho || '';
+  $('simTsuyoki').value = state.sim.tsuyoki || '';
+  $('simLoan').value = state.sim.loan || '';
+  SIMPLE_KEYS.forEach(k=>{
+    const di = $('date_'+k);
+    if(di) di.value = state.tasks[k].date || '';
+  });
+}
+
+function renderSchedule(){
+  const items = [];
+  state.candidates.forEach(c=> items.push({date:c.date, label:'在宅可能日（'+slotLabel(c)+'）', color:'var(--cand)'}));
+  state.viewings.forEach(v=> items.push({date:v.date, label:'内見'+(v.time?' '+v.time:''), color:'var(--confirm)'}));
+  if(state.photoDate) items.push({date:state.photoDate, label:'写真撮影'+(state.photoTime?' '+state.photoTime:''), color:'var(--photo)'});
+  if(state.listingDate) items.push({date:state.listingDate, label:'売出開始'+(state.listingPrice?'（'+Number(state.listingPrice).toLocaleString()+'万円）':''), color:'var(--photo)'});
+  if(state.contractDate) items.push({date:state.contractDate, label:'売買契約'+(state.contractTime?' '+state.contractTime:''), color:'var(--contract)'});
+  if(state.deadlines.tetsuke) items.push({date:state.deadlines.tetsuke, label:'手付解除期日', color:'var(--deadline)'});
+  if(state.deadlines.loanApproval) items.push({date:state.deadlines.loanApproval, label:'融資承認取得期日', color:'var(--deadline)'});
+  if(state.deadlines.loanCancel) items.push({date:state.deadlines.loanCancel, label:'融資解除期日', color:'var(--deadline)'});
+  if(state.deadlines.handover) items.push({date:state.deadlines.handover, label:'引渡日（残代金決済）', color:'var(--deadline)'});
+  SIMPLE_KEYS.forEach(k=>{
+    const t = state.tasks[k];
+    if(t && t.date) items.push({date:t.date, label:SIMPLE_LABELS[k], color:'var(--task)'});
+  });
+  TASK_DEFS.forEach(def=>{
+    const t = state.tasks[def.key];
+    if(!t || !t.date) return;
+    if(def.key==='kessai' && t.date===state.deadlines.handover) return;
+    if(def.key==='shonin' && t.date===state.deadlines.loanApproval) return;
+    items.push({date:t.date, label:def.name+(t.done?'（完了）':''), color:'var(--task)'});
+  });
+  items.sort((a,b)=> a.date.localeCompare(b.date));
+  if(!items.length){ $('scheduleList').innerHTML = '<div class="empty">予定はまだありません。</div>'; return; }
+  $('scheduleList').innerHTML = items.map(it=>
+    `<div class="sch-item">
+       <i style="width:8px;height:8px;border-radius:2px;background:${it.color};flex:none;"></i>
+       <span class="dt">${fmtJP(it.date)}</span>
+       <span>${it.label}</span>
+     </div>`).join('');
+}
+
+function scheduleText(){
+  const lines = [];
+  lines.push('【ご売却スケジュール】');
+  lines.push('');
+  const rows = [];
+  if(state.photoDate) rows.push([state.photoDate,'写真撮影'+(state.photoTime?'（'+state.photoTime+'〜）':'')]);
+  if(state.listingDate) rows.push([state.listingDate,'売出開始']);
+  state.viewings.forEach(v=> rows.push([v.date,'内見'+(v.time?'（'+v.time+'〜）':'')]));
+  if(state.contractDate) rows.push([state.contractDate,'売買契約'+(state.contractTime?'（'+state.contractTime+'〜）':'')]);
+  if(state.deadlines.tetsuke) rows.push([state.deadlines.tetsuke,'手付解除期日']);
+  if(state.deadlines.loanApproval) rows.push([state.deadlines.loanApproval,'融資承認取得期日']);
+  if(state.deadlines.loanCancel) rows.push([state.deadlines.loanCancel,'融資解除期日']);
+  SIMPLE_KEYS.forEach(k=>{
+    const t = state.tasks[k];
+    if(t && t.date) rows.push([t.date, SIMPLE_LABELS[k]]);
+  });
+  TASK_DEFS.forEach(def=>{
+    const t = state.tasks[def.key];
+    if(!t || !t.date) return;
+    if(def.key==='kessai' && t.date===state.deadlines.handover) return;
+    if(def.key==='shonin' && t.date===state.deadlines.loanApproval) return;
+    rows.push([t.date, def.name]);
+  });
+  if(state.deadlines.handover) rows.push([state.deadlines.handover,'お引渡し（残代金決済）']);
+  rows.sort((a,b)=>a[0].localeCompare(b[0]));
+  rows.forEach(r=> lines.push('・'+fmtJP(r[0])+'　'+r[1]));
+  return lines.join('\n');
+}
+
+/* ========================= day modal ========================= */
+function onDayClick(iso){
+  pendingDate = iso;
+  const past = iso < todayISO();
+  pendingSlot = 'full';
+  $('dayModalTitle').textContent = fmtJP(iso);
+  $('pastNote').style.display = past ? 'block' : 'none';
+  $('slotBtns').querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('sel', b.dataset.slot==='full');
+    b.disabled = past;
+  });
+  $('customTimeRow').style.display = 'none';
+  $('candAdd').disabled = past;
+  $('mPhotoTime').value = state.photoTime || '';
+  $('mViewTime').value = '';
+  $('mContractTime').value = state.contractTime || '';
+  $('mContractPlace').value = state.contractPlace || '';
+  const safeUrl = u => (/^https?:\/\//.test(u||'') ? u.replace(/"/g,'') : '');
+  let info = '';
+  if(iso === state.photoDate){
+    info += `<div class="dinfo">
+      <div class="dlabel">写真撮影・図面作成</div>
+      <div class="dmain">${fmtJP(iso)}${state.photoTime? '　'+state.photoTime+'〜':''}</div>
+      <ul>
+        <li>片付け・整理整頓をお願いします（リビング・水回り・玄関）</li>
+        <li>カーテンを開け、照明はすべて点灯します</li>
+        <li>所要時間は1時間程度です</li>
+      </ul></div>`;
+  }
+  const dayViews = state.viewings.filter(v=>v.date===iso);
+  if(dayViews.length){
+    info += `<div class="dinfo">
+      <div class="dlabel">内見のご案内</div>
+      ${dayViews.map(v=>`<div class="dmain">${fmtJP(iso)}${v.time? '　'+v.time+'〜':''}</div>`).join('')}
+      <ul>
+        <li>所要時間は30分〜1時間程度です</li>
+        <li>換気・照明の点灯・簡単なお掃除をお願いします</li>
+        <li>貴重品は必ず保管してください</li>
+        <li>ご質問への対応はエージェントにお任せください</li>
+      </ul></div>`;
+  }
+  if(iso === state.contractDate){
+    const cPlace = safeUrl(state.contractPlace);
+    info += `<div class="dinfo">
+      <div class="dlabel">売買契約日｜当日の注意事項</div>
+      <div class="dmain">${fmtJP(iso)}${state.contractTime? '　'+state.contractTime+'〜':''}（所要 約2時間）</div>
+      <ul>
+        <li>持ち物：権利証・実印・印鑑証明書（3ヶ月以内）・本人確認書類・印紙（電子契約の場合は不要）</li>
+        <li>契約時に手付金（物件価格の5％程度）を受領します</li>
+        <li>買主様への重要事項説明ののち、契約締結となります</li>
+        ${cPlace?`<li><a href="${cPlace}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;">📍 集合場所を地図で見る →</a></li>`:''}
+      </ul></div>`;
+  }
+  const dayTasks = TASK_DEFS.filter(def=>{ const t = state.tasks[def.key]; return t && t.date === iso; });
+  if(dayTasks.length){
+    info += `<div class="dinfo">
+      <div class="dlabel">契約後のタスク（目安）</div>
+      ${dayTasks.map(def=>{
+        const t = state.tasks[def.key];
+        return `<div class="dmain">${def.name}${t.done?'　<span style="font-size:10px;color:#3d6b4f;">✓ 完了</span>':''}</div>
+        ${def.note?`<ul style="margin-bottom:6px;"><li>${def.note}</li></ul>`:''}`;
+      }).join('')}
+    </div>`;
+  }
+  $('dayInfo').innerHTML = info;
+  $('dayOverlay').classList.add('show');
+}
+
+/* ========================= PDF extraction（契約書） ========================= */
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let tesseractWorker = null;
+
+function z2h(s){ return s.replace(/[０-９]/g, c=> String.fromCharCode(c.charCodeAt(0)-0xFEE0)); }
+function normalizeText(s){ return z2h(s).replace(/[\s　]+/g,''); }
+
+function parseDateToken(m_era, y, mo, d){
+  y = parseInt(y,10); mo = parseInt(mo,10); d = parseInt(d,10);
+  if(m_era==='令和'||m_era==='R') y = 2018 + y;
+  else if(m_era==='平成'||m_era==='H') y = 1988 + y;
+  if(y<2000||y>2100||mo<1||mo>12||d<1||d>31) return null;
+  return y+'-'+pad(mo)+'-'+pad(d);
+}
+function findDateAfter(text, keywords, win=45){
+  const dateRe = /(令和|平成|[RH])\s*(\d{1,2})年(\d{1,2})月(\d{1,2})日|(20\d{2})年(\d{1,2})月(\d{1,2})日/;
+  for(const kw of keywords){
+    let idx = 0;
+    while(true){
+      const p = text.indexOf(kw, idx);
+      if(p===-1) break;
+      const seg = text.slice(p+kw.length, p+kw.length+win);
+      const m = seg.match(dateRe);
+      if(m){
+        const iso = m[5] ? parseDateToken(null,m[5],m[6],m[7]) : parseDateToken(m[1]==='R'?'令和':(m[1]==='H'?'平成':m[1]), m[2],m[3],m[4]);
+        if(iso) return iso;
+      }
+      idx = p + kw.length;
+    }
+  }
+  return null;
+}
+function findContractDate(t){
+  let d = findDateAfter(t, ['契約締結日','本契約締結日']);
+  if(d) return d;
+  let idx = 0;
+  while(true){
+    const p = t.indexOf('締結した', idx);
+    if(p===-1) break;
+    const seg = t.slice(p, p+250);
+    const m = seg.match(/[令合][和知]?(\d{1,2})年(\d{1,2})月(\d{1,2})日|(20\d{2})年(\d{1,2})月(\d{1,2})日/);
+    if(m){
+      const iso = m[4]? parseDateToken(null,m[4],m[5],m[6]) : parseDateToken('令和', m[1],m[2],m[3]);
+      if(iso) return iso;
+    }
+    idx = p + 4;
+  }
+  return null;
+}
+
+let engWorker = null;
+async function refineContractDate(part){
+  const lines = (part.data && part.data.lines) || [];
+  let anchorY = -1;
+  for(const ln of lines){
+    if(ln.text.replace(/\s/g,'').includes('締結した')){ anchorY = ln.bbox.y1; break; }
+  }
+  const cands = lines.filter(ln=>{
+    const t = ln.text.replace(/\s/g,'');
+    return /年.{0,4}月.{0,4}日/.test(t) && t.length <= 18 && (anchorY < 0 || ln.bbox.y0 >= anchorY - 10);
+  });
+  for(const ln of cands){
+    const syms = (ln.words||[]).flatMap(w=>w.symbols||[]);
+    const texts = syms.map(s=>s.text);
+    const iNen = texts.indexOf('年'), iTsuki = texts.indexOf('月'), iHi = texts.lastIndexOf('日');
+    if(iNen < 0 || iTsuki < 0 || iHi < 0 || !(iNen < iTsuki && iTsuki < iHi)) continue;
+    const iWa = Math.max(texts.indexOf('和'), texts.indexOf('成'));
+    const rep = c => /[0-9]/.test(c) ? c : ('（(|/lI｜'.includes(c) ? '1' : ('Oo〇'.includes(c) ? '0' : ''));
+    const seg = (a,b)=> syms.slice(a+1,b).map(s=>rep(s.text)).join('');
+    const jpnSeg = {y: seg(iWa, iNen), m: seg(iNen, iTsuki), d: seg(iTsuki, iHi)};
+    const engSeg = {y:'', m:'', d:''};
+    try{
+      if(!engWorker) engWorker = await Tesseract.createWorker('eng');
+      const padPx = 10, sc = 3;
+      const sx = Math.max(0, ln.bbox.x0 - padPx), sy = Math.max(0, ln.bbox.y0 - padPx);
+      const sw = ln.bbox.x1 - ln.bbox.x0 + padPx*2, sh = ln.bbox.y1 - ln.bbox.y0 + padPx*2;
+      const c = document.createElement('canvas'); c.width = sw*sc; c.height = sh*sc;
+      c.getContext('2d').drawImage(part.canvas, sx, sy, sw, sh, 0, 0, sw*sc, sh*sc);
+      await engWorker.setParameters({tessedit_pageseg_mode:'7', tessedit_char_whitelist:'0123456789'});
+      const er = await engWorker.recognize(c);
+      await engWorker.setParameters({tessedit_pageseg_mode:'3', tessedit_char_whitelist:''});
+      const printed = syms.filter(s=>'令和平成年月日'.includes(s.text)).map(s=>s.bbox);
+      const nen = syms[iNen].bbox, tsuki = syms[iTsuki].bbox, hi = syms[iHi].bbox;
+      (er.data.symbols||[]).filter(s=>/[0-9]/.test(s.text)).forEach(s=>{
+        const cx = sx + (s.bbox.x0 + s.bbox.x1)/2/sc;
+        if(printed.some(b=>cx >= b.x0 && cx <= b.x1)) return;
+        if(cx < nen.x0) engSeg.y += s.text;
+        else if(cx > nen.x1 && cx < tsuki.x0) engSeg.m += s.text;
+        else if(cx > tsuki.x1 && cx < hi.x0 + 15) engSeg.d += s.text;
+      });
+    }catch(e){ console.warn('eng再認識に失敗', e); }
+    const pick = (a,b)=> (a && b) ? (b.length > a.length ? b : a) : (a || b);
+    const mm = parseInt(pick(jpnSeg.m, engSeg.m) || '', 10);
+    const dd = parseInt(pick(jpnSeg.d, engSeg.d) || '', 10);
+    if(!(mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31)) continue;
+    const ref = state.deadlines.tetsuke || state.deadlines.loanApproval || state.deadlines.loanCancel || state.deadlines.handover;
+    const inWindow = iso => ref ? (iso <= ref && iso >= addDays(ref, -400)) : true;
+    const yStr = pick(jpnSeg.y, engSeg.y);
+    if(yStr && /^\d{1,2}$/.test(yStr)){
+      const era = ln.text.includes('平成') ? '平成' : '令和';
+      const iso = parseDateToken(era, yStr, String(mm), String(dd));
+      if(iso && inWindow(iso)) return iso;
+    }
+    if(ref){
+      const refY = parseInt(ref.slice(0,4), 10);
+      for(const y of [refY, refY-1]){
+        const iso = y + '-' + pad2(mm) + '-' + pad2(dd);
+        if(inWindow(iso)) return iso;
+      }
+    }
+  }
+  return null;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+function extractFields(text){
+  const t = normalizeText(text);
+  const found = {};
+  found.contractDate = findContractDate(t);
+  found.loanApproval = findDateAfter(t, ['融資承認取得期日','融資承認取得期','融資承認']);
+  let loanCancel = null;
+  const fyIdx = t.indexOf('融資利用の特');
+  if(fyIdx !== -1) loanCancel = findDateAfter(t.slice(fyIdx), ['契約解除期日','解除期日']);
+  found.loanCancel = loanCancel;
+  let handover = null;
+  const hIdx = t.search(/引渡日|引渡し日|引き渡し日/);
+  if(hIdx !== -1){
+    const seg = t.slice(hIdx, hIdx+30);
+    if(!seg.includes('受領日')) handover = findDateAfter(t.slice(hIdx), ['引渡日','引渡し日','引き渡し日'], 25);
+  }
+  found.handover = handover || findDateAfter(t, ['残代金']);
+  found.tetsuke = findDateAfter(t, ['手付解除期日']);
+  return found;
+}
+function applyExtraction(text){
+  const found = extractFields(text);
+  let n = 0;
+  for(const k of ['loanApproval','loanCancel','handover','tetsuke']){
+    if(found[k]){ state.deadlines[k] = found[k]; state.autoSrc[k] = true; n++; }
+  }
+  if(found.contractDate){ state.contractDate = found.contractDate; state.autoSrc.contract = true; n++; }
+  return {found, n};
+}
+
+async function handlePdf(file){
+  const note = $('extractNote');
+  note.className = 'extract-note';
+  $('ocrProgress').style.display = 'block';
+  setProgress(3, 'PDFを読み込んでいます…');
+  try{
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({data:buf}).promise;
+    let text = '';
+    for(let i=1;i<=Math.min(pdf.numPages,6);i++){
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      text += tc.items.map(it=>it.str).join('') + '\n';
+    }
+    let result = null;
+    if(normalizeText(text).length > 200){
+      setProgress(80,'テキストを解析しています…');
+      result = applyExtraction(text);
+    }else{
+      setProgress(8,'スキャンPDFのため文字認識（OCR）を行います。初回は認識データの取得に少し時間がかかります…');
+      if(!window.Tesseract){
+        await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+      }
+      let progBase = 10, progSpan = 20;
+      if(!tesseractWorker){
+        tesseractWorker = await Tesseract.createWorker('jpn', 1, {
+          logger: m=>{
+            if(m.status==='recognizing text') setProgress(progBase + m.progress*progSpan, null);
+            else if(m.status && m.status.includes('load')) setProgress(8, '認識データを準備中…');
+          }
+        });
+      }
+      let ocrText = '';
+      let signPart = null;
+      const maxPages = Math.min(pdf.numPages, 4);
+      outer:
+      for(let i=1;i<=maxPages;i++){
+        setProgress(10 + (i-1)/maxPages*85, `文字認識中… ${i} / ${maxPages} ページ`);
+        const page = await pdf.getPage(i);
+        const vp0 = page.getViewport({scale:1});
+        const scale = Math.min(4, 2800/vp0.height);
+        const vp = page.getViewport({scale});
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width; canvas.height = vp.height;
+        await page.render({canvasContext:canvas.getContext('2d'), viewport:vp, intent:'print'}).promise;
+        const parts = [];
+        if(vp.width / vp.height > 1.3){
+          for(const off of [0, Math.floor(canvas.width/2)]){
+            const half = document.createElement('canvas');
+            half.width = Math.ceil(canvas.width/2); half.height = canvas.height;
+            half.getContext('2d').drawImage(canvas, -off, 0);
+            parts.push(half);
+          }
+        }else parts.push(canvas);
+        for(let p=0;p<parts.length;p++){
+          progBase = 10 + ((i-1)+p/parts.length)/maxPages*85;
+          progSpan = 85/maxPages/parts.length;
+          const {data} = await tesseractWorker.recognize(parts[p]);
+          ocrText += data.text + '\n';
+          if(!signPart && data.text.replace(/\s/g,'').includes('締結した')) signPart = {canvas: parts[p], data};
+          const trial = extractFields(ocrText);
+          if(trial.loanApproval && trial.loanCancel && trial.handover && trial.contractDate) break outer;
+        }
+      }
+      setProgress(97,'解析しています…');
+      result = applyExtraction(ocrText);
+      if(!result.found.contractDate && signPart){
+        setProgress(98,'契約日を再認識しています…');
+        try{
+          const refined = await refineContractDate(signPart);
+          if(refined){
+            state.contractDate = refined; state.autoSrc.contract = true;
+            result.found.contractDate = refined; result.n++;
+          }
+        }catch(e){ console.warn('契約日の再認識に失敗', e); }
+      }
+    }
+    setProgress(100,'完了');
+    setTimeout(()=>{ $('ocrProgress').style.display='none'; }, 800);
+    if(result.n>0){
+      note.className = 'extract-note ok';
+      note.innerHTML = '契約書から自動入力しました。下の期日欄とタスク一覧をご確認ください。'+
+        '<div style="font-size:10px;margin-top:6px;">※自動読取のため、必ず契約書原本と照合してください。</div>';
+    }else{
+      note.className = 'extract-note warn';
+      note.textContent = '期日を自動で読み取れませんでした。お手数ですが、下の期日欄に手動で入力してください。';
+    }
+    render();
+  }catch(err){
+    console.error(err);
+    $('ocrProgress').style.display='none';
+    note.className = 'extract-note warn';
+    note.textContent = '読み込みに失敗しました：'+err.message+'　手動で入力してください。';
+  }
+}
+function setProgress(pct, msg){
+  $('ocrBar').style.width = pct+'%';
+  if(msg) $('ocrMsg').textContent = msg;
+}
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = ()=>rej(new Error('スクリプト読込失敗'));
+    document.head.appendChild(s);
+  });
+}
+
+/* ========================= PDF extraction（他社査定書） ========================= */
+function findAmountAfter(t, keywords, win=40){
+  // 「1億2,000万円」「5,980万円」「59,800,000円」に対応（万円単位で返す）
+  const re = /(?:(\d{1,3})億)?([\d,，]{1,10})万円|([\d,，]{7,15})円/;
+  for(const kw of keywords){
+    let idx = 0;
+    while(true){
+      const p = t.indexOf(kw, idx);
+      if(p===-1) break;
+      const seg = t.slice(p+kw.length, p+kw.length+win);
+      const m = seg.match(re);
+      if(m){
+        if(m[3]){
+          const yen = parseInt(m[3].replace(/[,，]/g,''),10);
+          if(yen >= 1000000) return Math.round(yen/10000);
+        }else{
+          const oku = m[1] ? parseInt(m[1],10) : 0;
+          const man = parseInt((m[2]||'0').replace(/[,，]/g,''),10);
+          const total = oku*10000 + man;
+          if(total >= 100 && total <= 1000000) return total;
+        }
+      }
+      idx = p + kw.length;
+    }
+  }
+  return null;
+}
+async function handleAssessPdf(file){
+  const note = $('assessNote');
+  note.className = 'extract-note';
+  $('assessProgress').style.display = 'block';
+  $('assessBar').style.width = '10%';
+  $('assessMsg').textContent = 'PDFを読み込んでいます…';
+  try{
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({data:buf}).promise;
+    let text = '';
+    for(let i=1;i<=Math.min(pdf.numPages,5);i++){
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      text += tc.items.map(it=>it.str).join('') + '\n';
+      $('assessBar').style.width = (10 + i/Math.min(pdf.numPages,5)*80)+'%';
+    }
+    const t = normalizeText(text);
+    const amount = findAmountAfter(t, ['査定価格','査定金額','査定額','売出提案価格','提案価格','査定結果','成約想定価格','想定成約価格']);
+    $('assessBar').style.width = '100%';
+    setTimeout(()=>{ $('assessProgress').style.display='none'; }, 600);
+    const name = (file.name||'').replace(/\.pdf$/i,'').slice(0,20);
+    state.assessments.push({id:'a'+Date.now(), company:name, amount: amount!=null ? String(amount) : '', note:'PDF読取'});
+    if(amount!=null){
+      note.className = 'extract-note ok';
+      note.textContent = '査定価格 '+fmtMan(amount)+' を読み取りました。社名・金額をご確認のうえ修正できます。';
+    }else{
+      note.className = 'extract-note warn';
+      note.textContent = '査定価格を自動で読み取れませんでした（スキャンPDFの可能性があります）。カードに手動でご入力ください。';
+    }
+    render();
+  }catch(err){
+    console.error(err);
+    $('assessProgress').style.display='none';
+    note.className = 'extract-note warn';
+    note.textContent = '読み込みに失敗しました：'+err.message;
+  }
+}
+
+/* ========================= wire up ========================= */
+$('prevM').onclick = ()=>{ viewDate.setMonth(viewDate.getMonth()-1); renderCalendar(); };
+$('nextM').onclick = ()=>{ viewDate.setMonth(viewDate.getMonth()+1); renderCalendar(); };
+$('todayBtn').onclick = ()=>{ viewDate = new Date(); viewDate.setDate(1); renderCalendar(); };
+
+function showView(which){
+  const flow = which==='flow';
+  $('tabFlow').classList.toggle('active', flow);
+  $('tabCal').classList.toggle('active', !flow);
+  $('viewFlow').style.display = flow ? '' : 'none';
+  $('viewCal').style.display = flow ? 'none' : '';
+  $('faqSection').style.display = flow ? '' : 'none';
+  $('secEyebrow').textContent = flow ? '00 — Flow' : '01 — Calendar';
+  $('secTitle').textContent = flow ? '売却の流れ' : 'カレンダー';
+}
+$('tabFlow').onclick = ()=> showView('flow');
+$('tabCal').onclick = ()=> showView('cal');
+$('goCalBtn').onclick = ()=> showView('cal');
+$('goCalBtn2').onclick = ()=> showView('cal');
+
+/* 住み替えパターン */
+document.querySelectorAll('[data-ptype]').forEach(b=>{
+  b.onclick = ()=>{
+    state.pattern.type = (state.pattern.type===b.dataset.ptype) ? '' : b.dataset.ptype;
+    if(state.pattern.type!=='sell-first') state.pattern.next = '';
+    // フロー構成が変わるため、進行中フェーズが新しいフローに無い場合は査定へ戻す
+    if(state.currentPhase !== 'done' && !phaseOrder().includes(state.currentPhase)){
+      state.currentPhase = 'satei';
+      openPhase = 'satei';
+    }
+    if(openPhase && !phaseOrder().includes(openPhase)) openPhase = state.currentPhase === 'done' ? '' : state.currentPhase;
+    render();
+  };
+});
+document.querySelectorAll('[data-pnext]').forEach(b=>{
+  b.onclick = ()=>{
+    state.pattern.next = (state.pattern.next===b.dataset.pnext) ? '' : b.dataset.pnext;
+    render();
+  };
+});
+
+/* 手残りシミュ */
+['satei','suisho','tsuyoki','loan'].forEach(k=>{
+  const id = {satei:'simSatei', suisho:'simSuisho', tsuyoki:'simTsuyoki', loan:'simLoan'}[k];
+  $(id).oninput = e=>{ state.sim[k] = e.target.value; renderSim(); save(); };
+});
+$('importPricesBtn').onclick = ()=>{
+  try{
+    const p = JSON.parse(localStorage.getItem('equitas-satei-report-prices'));
+    if(!p || (!p.satei && !p.suisho && !p.tsuyoki)){ toast('査定レポートを一度開くと価格を取り込めます'); return; }
+    if(p.satei) state.sim.satei = String(p.satei);
+    if(p.suisho) state.sim.suisho = String(p.suisho);
+    if(p.tsuyoki) state.sim.tsuyoki = String(p.tsuyoki);
+    toast('査定レポートの価格を取り込みました'+(p.property?'（'+p.property+'）':''));
+    render();
+  }catch(e){ toast('査定レポートを一度開くと価格を取り込めます'); }
+};
+
+/* 査定比較 */
+$('addAssessBtn').onclick = ()=>{ state.assessments.push({id:'a'+Date.now(), company:'', amount:'', note:''}); render(); };
+const aDrop = $('assessDrop');
+aDrop.onclick = ()=> $('assessFile').click();
+$('assessFile').onchange = e=>{ if(e.target.files[0]) handleAssessPdf(e.target.files[0]); e.target.value=''; };
+['dragover','dragenter'].forEach(t=> aDrop.addEventListener(t, e=>{ e.preventDefault(); aDrop.classList.add('over'); }));
+['dragleave','drop'].forEach(t=> aDrop.addEventListener(t, e=>{ e.preventDefault(); aDrop.classList.remove('over'); }));
+aDrop.addEventListener('drop', e=>{
+  const f = [...e.dataTransfer.files].find(f=>f.type==='application/pdf'||f.name.endsWith('.pdf'));
+  if(f) handleAssessPdf(f);
+});
+
+/* 募集開始 */
+$('listingPrice').onchange = e=>{ state.listingPrice = e.target.value; render(); };
+$('listingDate').onchange = e=>{ state.listingDate = e.target.value; render(); };
+
+/* 反響状況（シート連携） */
+$('sheetFetchBtn').onclick = ()=> fetchSheetData(false);
+
+/* 反響の記録 */
+$('hAdd').onclick = ()=>{
+  const d = $('hDate').value;
+  if(!d){ toast('日付を入力してください'); return; }
+  const idx = state.hankyo.findIndex(h=>h.date===d);
+  const rec = {date:d, views:parseInt($('hViews').value||'0',10), inq:parseInt($('hInq').value||'0',10), req:parseInt($('hReq').value||'0',10)};
+  if(idx>=0) state.hankyo[idx] = rec; else state.hankyo.push(rec);
+  $('hDate').value=''; $('hViews').value=''; $('hInq').value=''; $('hReq').value='';
+  toast('反響を記録しました');
+  render();
+};
+
+/* phase accordion */
+document.querySelectorAll('#phaseList .ph-head').forEach(head=>{
+  head.addEventListener('click', e=>{
+    if(e.target.classList.contains('phase-back')) return;
+    const key = head.closest('li').dataset.phase;
+    openPhase = (openPhase === key) ? '' : key;
+    renderPhases();
+  });
+});
+document.querySelectorAll('.done-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const order = phaseOrder();
+    const idx = order.indexOf(b.dataset.done);
+    const next = order[idx+1];
+    state.currentPhase = next || 'done';
+    openPhase = next || '';
+    if(next){
+      const nextName = document.querySelector(`#phaseList li[data-phase="${next}"] .ph-name`).textContent;
+      toast('次のフェーズへ：'+nextName);
+    }else{
+      $('congratsOverlay').classList.add('show');
+    }
+    render();
+  });
+});
+document.querySelectorAll('.phase-back').forEach(b=>{
+  b.addEventListener('click', e=>{
+    e.stopPropagation();
+    state.currentPhase = b.dataset.back;
+    openPhase = b.dataset.back;
+    toast('フェーズを戻しました：'+b.closest('li').querySelector('.ph-name').textContent);
+    render();
+  });
+});
+
+$('copyCandBtn').onclick = $('copyCandBtn2').onclick = ()=> copyText(candidateText());
+$('previewCandBtn').onclick = ()=>{
+  const p = $('candPreview');
+  p.style.display = p.style.display==='block' ? 'none':'block';
+  p.textContent = candidateText();
+};
+$('copyScheduleBtn').onclick = e=>{ e.preventDefault(); e.stopPropagation(); copyText(scheduleText()); };
+
+/* 期日フィールド */
+$('dlTetsuke').onchange = e=>{ state.deadlines.tetsuke = e.target.value; state.autoSrc.tetsuke = false; render(); };
+$('dlLoanApproval').onchange = e=>{ state.deadlines.loanApproval = e.target.value; state.autoSrc.loanApproval = false; render(); };
+$('dlLoanCancel').onchange = e=>{ state.deadlines.loanCancel = e.target.value; state.autoSrc.loanCancel = false; render(); };
+$('dlHandover').onchange = e=>{ state.deadlines.handover = e.target.value; state.autoSrc.handover = false; render(); };
+$('dlHandover2').onchange = e=>{ state.deadlines.handover = e.target.value; state.autoSrc.handover = false; render(); };
+
+SIMPLE_KEYS.forEach(k=>{
+  const di = $('date_'+k);
+  if(di) di.onchange = e=>{ state.tasks[k].date = e.target.value; render(); };
+});
+
+/* day modal */
+$('slotBtns').querySelectorAll('button').forEach(b=>{
+  b.onclick = ()=>{
+    pendingSlot = b.dataset.slot;
+    $('slotBtns').querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x===b));
+    $('customTimeRow').style.display = pendingSlot==='custom' ? 'flex':'none';
+  };
+});
+$('dayCancel').onclick = ()=> $('dayOverlay').classList.remove('show');
+$('candAdd').onclick = ()=>{
+  state.candidates.push({
+    id: 'c'+ (state.candidates.length+1) + '_' + pendingDate.replace(/-/g,''),
+    date: pendingDate, slot: pendingSlot,
+    start: pendingSlot==='custom' ? $('candStart').value : '',
+    end: pendingSlot==='custom' ? $('candEnd').value : '',
+  });
+  state.candidates.sort((a,b)=> a.date.localeCompare(b.date));
+  $('dayOverlay').classList.remove('show');
+  toast('在宅可能日を追加しました');
+  render();
+};
+$('actPhoto').onclick = ()=>{
+  state.photoDate = pendingDate;
+  const tv = $('mPhotoTime').value;
+  state.photoTime = tv || '';
+  $('dayOverlay').classList.remove('show');
+  toast('撮影日：'+fmtJP(pendingDate)+(tv?' '+tv:''));
+  render();
+};
+$('actViewing').onclick = ()=>{
+  const tv = $('mViewTime').value;
+  state.viewings.push({date: pendingDate, time: tv || ''});
+  state.viewings.sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+  $('dayOverlay').classList.remove('show');
+  toast('内見予定：'+fmtJP(pendingDate)+(tv?' '+tv:''));
+  render();
+};
+$('actContract').onclick = ()=>{
+  state.contractDate = pendingDate;
+  state.autoSrc.contract = false;
+  const tv = $('mContractTime').value;
+  if(tv) state.contractTime = tv;
+  const pv = $('mContractPlace').value.trim();
+  if(/^https?:\/\//.test(pv)) state.contractPlace = pv;
+  $('dayOverlay').classList.remove('show');
+  toast('契約日：'+fmtJP(pendingDate)+(tv?' '+tv:''));
+  render();
+};
+
+document.querySelectorAll('.overlay').forEach(ov=> ov.addEventListener('click', e=>{ if(e.target===ov) ov.classList.remove('show'); }));
+
+/* 契約書 upload */
+const drop = $('dropZone');
+drop.onclick = ()=> $('fileInput').click();
+$('fileInput').onchange = e=>{ if(e.target.files[0]) handlePdf(e.target.files[0]); e.target.value=''; };
+['dragover','dragenter'].forEach(t=> drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t=> drop.addEventListener(t, e=>{ e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e=>{
+  const f = [...e.dataTransfer.files].find(f=>f.type==='application/pdf'||f.name.endsWith('.pdf'));
+  if(f) handlePdf(f);
+});
+
+/* 外部ページリンク（リンク先は後日設定） */
+Object.keys(LINKS).forEach(id=>{
+  const a = $(id);
+  if(!a) return;
+  if(LINKS[id]) a.href = LINKS[id];
+  a.addEventListener('click', e=>{
+    if(!LINKS[id]){ e.preventDefault(); toast('このページは準備中です'); }
+  });
+});
+
+$('congratsClose').onclick = ()=> $('congratsOverlay').classList.remove('show');
+
+$('resetBtn').onclick = ()=>{
+  if(confirm('すべてのデータを削除してよろしいですか？')){
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+};
+
+render();
+if(new URLSearchParams(location.search).get('view')==='cal') showView('cal');
+// ページを開いたときに反響状況を自動取得（失敗しても前回取得分を表示）
+fetchSheetData(true);
+</script>
+</body>
+</html>
